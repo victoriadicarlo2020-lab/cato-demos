@@ -28,7 +28,7 @@
       capa: 'sois.png', fotos: ['espetaculo-01.png', 'espetaculo-02.jpg'],
       descricao: 'Um espetáculo para olhar, sentir e reconhecer.' },
     { id: 'o-mundo-comeca-na-cabeca', titulo: 'O Mundo Começa na Cabeça', grupo: 'Grupo Corpo Negro', categoria: 'Teatro', edital: 'Edital Território SESI-SP (2024) · Viagem Teatral SESI · ProAC', ano: '2024', cor: 'ocre',
-      capa: 'mundo-na-cabeca-02.png', fotos: ['mundo-na-cabeca-01.png', 'mundo-na-cabeca-02.png', 'espetaculos-01.png'], videos: ['o-mundo-comeca-na-cabeca.mp4'],
+      capa: 'mundo-na-cabeca-02.png', fotos: ['mundo-na-cabeca-01.png', 'mundo-na-cabeca-02.png', 'espetaculos-01.png'], videos: ['o-mundo-comeca-na-cabeca.mp4', 'video-o-mundo-na-cabeca.mp4'],
       descricao: 'Um espetáculo teatral que incentiva crianças e adultos a pensarem sobre o racismo de forma lúdica.' },
     { id: 'funk-fockers-na-casa', titulo: 'Funk Fockers Na Casa', grupo: 'Funk Fockers', categoria: 'Dança', edital: 'ProAC PNAB Nº 25/2025 · Apoio à circulação e temporada de espetáculos de dança', ano: '', cor: 'verde',
       capa: 'funk-fockers-foto-04.png', fotos: ['funk-fockers-foto-01.png', 'funk-fockers-foto-02.png', 'funk-fockers-foto-03.png', 'funk-fockers-foto-04.png', 'proac-aprovado-03.png'],
@@ -42,7 +42,7 @@
       capa: 'semana-da-valorizacao-do-patrimonio-01.png',
       fotos: ['semana-da-valorizacao-do-patrimonio-01.png', 'semana-da-valorizacao-do-patrimonio-02.png', 'semana-da-valorizacao-do-patrimonio-03.png', 'semana-da-valorizacao-do-patrimonio-04.png', 'semana-da-valorizacao-do-patrimonio-05.png', 'semana-da-valorizacao-do-patrimonio-06.png'] },
     { id: 'afrocirco-saberes', titulo: 'AfroCirco: Saberes em Encruzilhada', grupo: '', categoria: 'Circo', edital: 'ProAC PNAB Nº 31/2025 · Apoio a espetáculos ou números de circo', ano: '', cor: 'terra',
-      capa: 'espetaculo-02.jpg', fotos: ['proac-aprovado-05.png'] },
+      capa: 'espetaculo-02.jpg', fotos: ['proac-aprovado-05.png'], videos: ['video-oriri-circo.mp4'] },
     { id: 'auto-retrato', titulo: 'Auto Retrato, Alvo Retrato: Processos Presentes em Circulação', grupo: '', categoria: 'Artes visuais', edital: 'ProAC PNAB Nº 26/2025 · Apoio à circulação de exposição de artes visuais', ano: '', cor: 'areia',
       capa: 'oficinas-01.webp', capaPos: 'right center', fotos: ['proac-aprovado-04.png'] },
     { id: 'acervo-cedep', titulo: 'Digitalização do Acervo CEDEP – Cerâmica São Luiz', grupo: 'ONG Vivacidade', categoria: 'Memória e patrimônio', edital: 'ProAC LAB · Lei Aldir Blanc', ano: '', cor: 'areia',
@@ -247,6 +247,20 @@
     window.addEventListener('load', function () { medir(); ajusta(); });
     window.addEventListener('resize', function () { medir(); ajusta(); });
     requestAnimationFrame(quadro);
+  });
+
+  /* ---------- Pilar 01: alternar entre os vídeos ---------- */
+  document.querySelectorAll('[data-playlist]').forEach(function (pl) {
+    var video = pl.querySelector('[data-pl-video]');
+    var leg = pl.querySelector('[data-pl-leg-alvo]');
+    pl.querySelectorAll('[data-pl-src]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pl.querySelectorAll('[data-pl-src]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        video.pause();
+        video.src = b.getAttribute('data-pl-src') + '#t=0.1';
+        leg.textContent = b.getAttribute('data-pl-leg');
+      });
+    });
   });
 
   /* ---------- Vídeos: um toca por vez ---------- */
