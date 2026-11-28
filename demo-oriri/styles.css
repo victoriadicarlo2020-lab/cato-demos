@@ -565,3 +565,9 @@ video{display:block;width:100%;background:var(--verde-3)}
 .vlb video{display:block;width:auto;max-width:96vw;max-height:88dvh;border-radius:10px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
 .vlb .modal-fechar{position:absolute;top:-14px;right:-14px;float:none;margin:0;z-index:2}
 @media (max-width:600px){.vlb .modal-fechar{top:8px;right:8px}}
+
+/* Carrossel "Como a Oriri trabalha": artes 100% inteiras (sem corte de texto ou borda) */
+.carrossel .car-item{background:#F6F2EB}
+.carrossel .car-item .car-btn{aspect-ratio:4/5;width:100%;height:auto;background:#F6F2EB}
+.carrossel .car-item .car-btn img{width:100%;height:100%;object-fit:contain;object-position:center}
+.carrossel .car-btn:hover img{transform:none}
