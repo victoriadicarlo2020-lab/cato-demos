@@ -467,12 +467,18 @@
   window.addEventListener('scroll', mover, { passive: true });
   window.addEventListener('resize', function () { preencher(); mover(); });
 
-  /* ---------- Contadores (count-up ao entrar na tela) ---------- */
+  /* ---------- Contadores (count-up ao entrar na tela) ----------
+     O HTML já traz os valores finais (20, 50, 30): se a animação não
+     disparar por qualquer motivo, os números certos continuam na tela. */
   var numFmt = new Intl.NumberFormat('pt-BR');
-  var contadores = document.querySelectorAll('[data-conta]');
+  var contadores = Array.prototype.slice.call(document.querySelectorAll('[data-conta]'));
+  var faixaNumeros = document.querySelector('.numeros') || document.querySelector('[data-impacto]');
+  var contou = false;
+  function valorFinal(el) { el.textContent = numFmt.format(+el.getAttribute('data-conta')); }
   function contar(el) {
     var fim = +el.getAttribute('data-conta');
     var dur = 2000, t0 = null;
+    el.textContent = '0';
     function passo(t) {
       if (!t0) t0 = t;
       var k = Math.min(1, (t - t0) / dur);
@@ -481,20 +487,35 @@
       if (k < 1) requestAnimationFrame(passo);
     }
     requestAnimationFrame(passo);
+    // garantia: termina sempre no valor final, mesmo se o requestAnimationFrame for interrompido
+    setTimeout(function () { valorFinal(el); }, dur + 1500);
   }
-  if ('IntersectionObserver' in window) {
+  function iniciarContagem() {
+    if (contou) return;
+    contou = true;
+    contadores.forEach(contar);
+    window.removeEventListener('scroll', verificarNaRolagem);
+  }
+  function naTela(el) {
+    var r = el.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  }
+  // fallback por rolagem: cobre navegadores em que o observer não dispara
+  function verificarNaRolagem() { if (faixaNumeros && naTela(faixaNumeros)) iniciarContagem(); }
+
+  if ('IntersectionObserver' in window && faixaNumeros) {
     var obsNum = new IntersectionObserver(function (ents) {
       ents.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.querySelectorAll('[data-conta]').forEach(contar);
-          obsNum.unobserve(e.target);
-        }
+        if (e.isIntersecting) { iniciarContagem(); obsNum.disconnect(); }
       });
-    }, { threshold: 0.35 });
-    obsNum.observe(document.querySelector('[data-impacto]'));
-  } else {
-    contadores.forEach(function (el) { el.textContent = numFmt.format(+el.getAttribute('data-conta')); });
+    }, { threshold: 0.1 }); // observa só a faixa dos números, sem rootMargin negativo
+    obsNum.observe(faixaNumeros);
   }
+  window.addEventListener('scroll', verificarNaRolagem, { passive: true });
+  // fallback de tempo: 1,5 s depois de carregar, se os números já estiverem na tela, conta
+  setTimeout(verificarNaRolagem, 1500);
+  // e, se a animação nunca começar, os valores finais já estão no HTML
+  contadores.forEach(function (el) { if (!contou) valorFinal(el); });
 
   var ano = document.querySelector('[data-ano]');
   if (ano) ano.textContent = new Date().getFullYear();
