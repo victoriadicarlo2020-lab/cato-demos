@@ -28,20 +28,30 @@
       capa: 'sois.png', fotos: ['espetaculo-01.png', 'espetaculo-02.jpg'],
       descricao: 'Um espetáculo para olhar, sentir e reconhecer.' },
     { id: 'o-mundo-comeca-na-cabeca', titulo: 'O Mundo Começa na Cabeça', grupo: 'Grupo Corpo Negro', categoria: 'Teatro', edital: 'Edital Território SESI-SP (2024) · Viagem Teatral SESI · ProAC', ano: '2024', cor: 'ocre',
-      capa: 'espetaculos-01.png', videos: ['o-mundo-comeca-na-cabeca.mp4'] },
+      capa: 'mundo-na-cabeca-02.png', fotos: ['mundo-na-cabeca-01.png', 'mundo-na-cabeca-02.png', 'espetaculos-01.png'], videos: ['o-mundo-comeca-na-cabeca.mp4'],
+      descricao: 'Um espetáculo teatral que incentiva crianças e adultos a pensarem sobre o racismo de forma lúdica.' },
     { id: 'funk-fockers-na-casa', titulo: 'Funk Fockers Na Casa', grupo: 'Funk Fockers', categoria: 'Dança', edital: 'ProAC PNAB Nº 25/2025 · Apoio à circulação e temporada de espetáculos de dança', ano: '', cor: 'verde',
-      capa: 'proac-aprovado-03.png', videos: ['funk-fockers-01.mp4', 'funk-fockers-02.mp4'] },
+      capa: 'funk-fockers-foto-01.png', fotos: ['funk-fockers-foto-01.png', 'funk-fockers-foto-02.png', 'funk-fockers-foto-03.png', 'funk-fockers-foto-04.png', 'proac-aprovado-03.png'],
+      videos: ['funk-fockers-01.mp4', 'funk-fockers-02.mp4'] },
+    { id: 'madame-m', titulo: 'Madame M', grupo: 'Cia. Teatro de Riscos', categoria: 'Teatro · Circo', edital: 'Edital Território SESI-SP (2024) · Viagem Teatral SESI · ProAC Editais', ano: '2024', cor: 'cafe',
+      capa: 'madame-m-01.png', fotos: ['madame-m-01.png', 'madame-m-02.png', 'madame-m-03.png', 'madame-m-04.png', 'madame-m-05.png', 'madame-m-06.png', 'madame-m-07.png'],
+      descricao: 'Criação cênica original, híbrida e musical destinada às infâncias. Madame M vive pelas ruas de uma cidade qualquer e carrega, em seu carrinho, objetos carregados de memória, afeto e imaginação. Com classificação livre e linguagem não verbal, amplia o acesso para pessoas surdas e com deficiência auditiva.' },
+    { id: 'boccaccione', titulo: 'Cia. Teatral Boccaccione · Repertório & Circulação', grupo: 'Cia. Teatral Boccaccione', categoria: 'Teatro', edital: 'ProAC · Circuito TUSP', ano: '', cor: 'terra',
+      capa: 'boccaccione-01.png', fotos: ['boccaccione-01.png', 'boccaccione-02.png', 'boccaccione-03.png', 'boccaccione-04.png', 'boccaccione-05.png', 'boccaccione-06.png', 'boccaccione-07.png'] },
+    { id: 'semana-patrimonio', titulo: 'Semana de Valorização do Patrimônio Cultural', grupo: '', sub: 'Curadoria & Produção Executiva', categoria: 'Patrimônio', edital: '', ano: '', cor: 'ocre',
+      capa: 'semana-da-valorizacao-do-patrimonio-01.png',
+      fotos: ['semana-da-valorizacao-do-patrimonio-01.png', 'semana-da-valorizacao-do-patrimonio-02.png', 'semana-da-valorizacao-do-patrimonio-03.png', 'semana-da-valorizacao-do-patrimonio-04.png', 'semana-da-valorizacao-do-patrimonio-05.png', 'semana-da-valorizacao-do-patrimonio-06.png'] },
     { id: 'afrocirco-saberes', titulo: 'AfroCirco: Saberes em Encruzilhada', grupo: '', categoria: 'Circo', edital: 'ProAC PNAB Nº 31/2025 · Apoio a espetáculos ou números de circo', ano: '', cor: 'terra',
       capa: 'proac-aprovado-05.png' },
     { id: 'auto-retrato', titulo: 'Auto Retrato, Alvo Retrato: Processos Presentes em Circulação', grupo: '', categoria: 'Artes visuais', edital: 'ProAC PNAB Nº 26/2025 · Apoio à circulação de exposição de artes visuais', ano: '', cor: 'areia',
       capa: 'proac-aprovado-04.png' },
+    { id: 'acervo-cedep', titulo: 'Digitalização do Acervo CEDEP – Cerâmica São Luiz', grupo: 'ONG Vivacidade', categoria: 'Memória e patrimônio', edital: 'ProAC LAB · Lei Aldir Blanc', ano: '', cor: 'areia',
+      capa: 'projetos.png', descricao: 'A Cerâmica é ponto de cultura.' },
     { id: 'afrocirco', titulo: 'AfroCirco: Rir, Resistir e Recriar', grupo: '', categoria: 'Circo', edital: 'Rumos Itaú Cultural', ano: '2023–2024', cor: 'ocre' },
-    { id: 'madame-misteria', titulo: 'Madame M / Madame Mistéria', grupo: 'Cia. Teatro de Riscos', categoria: 'Teatro', edital: 'Edital Território SESI-SP (2024) · Viagem Teatral SESI · ProAC Editais', ano: '2024', cor: 'cafe' },
     { id: 'fernanda-marx', titulo: 'Fernanda Marx canta Alcione & Flor de Café 10 anos', grupo: 'Fernanda Marx', categoria: 'Música', edital: 'Edital Território SESI-SP · ProAC', ano: '', cor: 'areia' },
     { id: 'um-tanto-de-sonho', titulo: 'Um Tanto de Sonho', grupo: 'Coletivo CabarElas', categoria: 'Circo', edital: 'Programação Mundo Circo SP', ano: '2024', cor: 'verde' },
     { id: 'electra-vida-e-sonho', titulo: 'Electra Enlutada & A Vida é Sonho', grupo: 'Cia. Teatral Boccaccione / Cia. Teatro de Riscos', categoria: 'Teatro', edital: 'ProAC · Circuito TUSP', ano: '', cor: 'terra' },
     { id: 'danca-rotina', titulo: 'Circulação de Dança Rotina', grupo: 'Funk Fockers e Coletivo Fuligem', categoria: 'Dança', edital: 'ProAC Editais', ano: '', cor: 'ocre' },
-    { id: 'acervo-cedep', titulo: 'Digitalização do Acervo CEDEP – Cerâmica São Luiz', grupo: 'ONG Vivacidade', categoria: 'Memória e patrimônio', edital: 'ProAC LAB · Lei Aldir Blanc', ano: '', cor: 'areia' },
     { id: 'mundo-sonha-mundo', titulo: 'Mundo Sonha Mundo', grupo: 'Grupo Teatro de Sobras', categoria: 'Teatro', edital: 'Lei Federal de Incentivo à Cultura', ano: '', cor: 'verde' },
     { id: 'guerra-dos-barbaros', titulo: 'A Guerra dos Bárbaros e a árvore encantada da Jurema', grupo: 'Cia. São Jorge de Variedades', categoria: 'Teatro', edital: 'Prêmio Zé Renato', ano: '', cor: 'terra' },
     { id: 'hamlet-cunqueiro', titulo: 'Clásicas Desfeitas: Hamlet, o de Cunqueiro', grupo: 'Coprodução internacional Brasil/Espanha', categoria: 'Internacional', edital: 'Cidade da Cultura da Galícia (Espanha)', ano: '', cor: 'cafe' }
@@ -58,7 +68,7 @@
 
   /* ---------- Monta os cards ---------- */
   var grade = document.querySelector('[data-grade]');
-  var VISIVEIS = 6; // quantos cartazes aparecem antes de "Ver Todos os Projetos"
+  var VISIVEIS = 9; // quantos cartazes aparecem antes de "Ver Todos os Projetos"
   grade.innerHTML = PROJETOS.map(function (p, i) {
     var extra = i >= VISIVEIS ? ' data-extra hidden' : '';
     var n = (i + 1 < 10 ? '0' : '') + (i + 1);
@@ -68,7 +78,7 @@
       '<span class="cartaz-num" aria-hidden="true">' + n + '</span>' +
       (temVideo ? '<span class="selo-video"><svg class="ic"><use href="#i-play"/></svg>Contém vídeo</span>' : '') +
       '<span class="cartaz-ver" aria-hidden="true">Ver projeto <svg class="ic"><use href="#i-seta"/></svg></span></span>' +
-      '<span class="cartaz-info"><small>' + p.categoria + (p.ano ? ' · ' + p.ano : '') + '</small><strong>' + p.titulo + '</strong><span>' + (p.grupo || p.edital || 'Oriri Agência Cultural') + '</span></span>' +
+      '<span class="cartaz-info"><small>' + p.categoria + (p.ano ? ' · ' + p.ano : '') + '</small><strong>' + p.titulo + '</strong><span>' + (p.grupo || p.sub || p.edital || 'Oriri Agência Cultural') + '</span></span>' +
       '</button></li>';
   }).join('');
 
@@ -97,7 +107,7 @@
     q('[data-m-capa]').innerHTML = capa(p, false);
     q('[data-m-cat]').textContent = p.categoria;
     q('[data-m-titulo]').textContent = p.titulo;
-    q('[data-m-grupo]').textContent = p.grupo || '—';
+    q('[data-m-grupo]').textContent = p.grupo || p.sub || '—';
     q('[data-m-edital]').textContent = p.edital;
     q('[data-m-edital]').parentNode.hidden = !p.edital;
     q('[data-m-ano]').textContent = p.ano;
@@ -107,10 +117,12 @@
       resumo += (p.grupo && !p.descricao ? 'Projeto de ' + p.grupo + ' a' : 'A') + 'provado em: ' +
         p.edital.split(' · ').join(', ') + (p.ano && p.edital.indexOf(p.ano) < 0 ? ' (' + p.ano + ')' : '') + '. ';
     }
+    if (p.sub) resumo += 'Atuação da Oriri: ' + p.sub.replace(' & ', ' e ').toLowerCase() + '. ';
     resumo += 'Integra o portfólio de projetos, editais e grupos agenciados da Oriri Agência Cultural.';
     q('[data-m-resumo]').textContent = resumo;
     var ficha = [['Linguagem', p.categoria]];
     if (p.grupo) ficha.push(['Grupo / artista', p.grupo]);
+    if (p.sub) ficha.push(['Atuação da Oriri', p.sub]);
     if (p.edital) ficha.push(['Edital / fomento', p.edital]);
     if (p.ano) ficha.push(['Ano', p.ano]);
     ficha.push(['Agência', 'Oriri Agência Cultural']);
@@ -171,6 +183,66 @@
     car.querySelector('[data-car-prox]').addEventListener('click', function () { trilho.scrollBy({ left: passo(), behavior: 'smooth' }); });
     car.querySelector('[data-car-ant]').addEventListener('click', function () { trilho.scrollBy({ left: -passo(), behavior: 'smooth' }); });
   }
+
+
+  /* ---------- Na Estrada · Galeria Viva: faixas contínuas em sentidos opostos ----------
+     Pausa com o mouse em cima, aceita arraste (mouse ou dedo) e clique para ampliar. */
+  document.querySelectorAll('[data-mural]').forEach(function (fila) {
+    var trilho = fila.querySelector('.mural-trilho');
+    var modelo = Array.prototype.slice.call(trilho.children);
+    var dir = fila.getAttribute('data-mural') === 'direita' ? 1 : -1;
+    var VEL = 38;               // px por segundo
+    var x = 0, larg = 0, pausado = false, arrastando = false, moveu = 0, x0 = 0, px0 = 0, ultimo = null;
+
+    function medir() {
+      // largura de uma volta = soma dos itens originais + espaços
+      var gap = parseFloat(getComputedStyle(trilho).columnGap || getComputedStyle(trilho).gap) || 0;
+      larg = modelo.reduce(function (t, li) { return t + li.getBoundingClientRect().width + gap; }, 0);
+      var precisa = Math.ceil(fila.clientWidth / Math.max(larg, 1)) + 1;
+      while (trilho.children.length < modelo.length * (precisa + 1)) {
+        modelo.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('button').tabIndex = -1; trilho.appendChild(c); });
+      }
+      if (dir === 1 && x === 0) x = -larg;
+    }
+    function ajusta() { if (larg > 0) { while (x <= -larg) x += larg; while (x > 0) x -= larg; } }
+    function quadro(t) {
+      if (ultimo !== null && !pausado && !arrastando && larg > 0) {
+        var dt = Math.min(0.05, (t - ultimo) / 1000);
+        x += dir * VEL * dt;
+        ajusta();
+      }
+      ultimo = t;
+      trilho.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      requestAnimationFrame(quadro);
+    }
+
+    fila.addEventListener('mouseenter', function () { pausado = true; });
+    fila.addEventListener('mouseleave', function () { pausado = false; });
+    fila.addEventListener('focusin', function () { pausado = true; });
+    fila.addEventListener('focusout', function () { pausado = false; });
+
+    fila.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      arrastando = true; moveu = 0; x0 = x; px0 = e.clientX;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!arrastando) return;
+      var dx = e.clientX - px0;
+      moveu = Math.max(moveu, Math.abs(dx));
+      if (moveu > 4) fila.classList.add('is-arrastando');
+      x = x0 + dx; ajusta();
+    });
+    function soltar() { if (arrastando) { arrastando = false; fila.classList.remove('is-arrastando'); } }
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+    // depois de arrastar, o clique não abre a imagem
+    fila.addEventListener('click', function (e) { if (moveu > 4) { e.stopPropagation(); e.preventDefault(); moveu = 0; } }, true);
+
+    medir();
+    window.addEventListener('load', function () { medir(); ajusta(); });
+    window.addEventListener('resize', function () { medir(); ajusta(); });
+    requestAnimationFrame(quadro);
+  });
 
   /* ---------- Vídeos: um toca por vez ---------- */
   document.addEventListener('play', function (e) {
