@@ -505,3 +505,7 @@ video{display:block;width:100%;background:var(--verde-3)}
 .tile-inteiro img{object-fit:contain;object-position:50% 50%}
 .tile-inteiro::after{background:none}
 @media (min-width:601px){.serv-video video{width:min(100%,260px)}}
+/* faixa editorial 100% fotográfica: mesmo enquadramento central em todos os blocos */
+.faixa .tile img{object-fit:cover;object-position:center}
+/* foto vertical: puxa o enquadramento para cima para manter o rosto do dançarino */
+.faixa .tile-rosto-alto img{object-position:50% 20%}
