@@ -600,3 +600,6 @@ video{display:block;width:100%;background:var(--verde-3)}
 
 /* foto principal de Quem Somos: cantos retos (a curva cortava "PROJETOS") */
 .sobre-foto{border-radius:8px}
+/* 2º card: mesmo vinho medido nas artes originais (#700D0B) + textura sutil de linhas */
+.carrossel .car-btn.card-html{background:#700D0B}
+.card-oriri{background:#700D0B repeating-radial-gradient(ellipse at 30% 40%,rgba(0,0,0,0) 0 7px,rgba(0,0,0,.07) 7px 8.5px)}
