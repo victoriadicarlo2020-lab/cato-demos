@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="styles.css?v=2026-11-28-base">
+<link rel="stylesheet" href="styles.css?v=2026-11-28-midia">
 </head>
 <body>
 
@@ -30,6 +30,9 @@
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
     <symbol id="i-traco" viewBox="30 24 60 78"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="55.5" cy="34.5" r="5.2"/><path d="M46 43.5c2 .3 3.2.9 4 1.6-12 6-13.6 27 7.8 50.9"/><path d="M49.5 46.5c11.5.4 22-3.4 30.8-13.6 5 14.6-1.8 37.6-22.5 63.1"/><path d="M60.5 46.8 58 60.5l-.2 35.5"/><path d="M53.5 48.5 52.6 70c0 9 2.6 17.5 5.2 26"/></g></symbol>
     <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></symbol>
+    <symbol id="i-ampliar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+    <symbol id="i-anterior" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-proximo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   </defs>
 </svg>
 
@@ -72,8 +75,7 @@
     </div>
     <div class="hero-visual">
       <figure class="hero-foto">
-        <div class="ph ph-terra" aria-hidden="true"><svg><use href="#i-traco"/></svg><span>Foto editorial<br>Nathália Fernandes</span></div>
-        <img src="imagens/nathalia-hero.jpg" alt="Nathália Fernandes da Silva, fundadora e CEO da Oriri Agência Cultural" width="800" height="1000" fetchpriority="high" onerror="this.remove()">
+        <img src="imagens/nathalia.jpg" alt="Nathália Fernandes da Silva, fundadora e CEO da Oriri Agência Cultural, sorrindo em seu espaço de trabalho" width="1440" height="1800" fetchpriority="high">
       </figure>
       <div class="selo" aria-label="De Ribeirão Preto para o Brasil">
         <svg class="selo-giro" viewBox="0 0 200 200" aria-hidden="true">
@@ -93,8 +95,7 @@
     <div class="sobre-visual revela">
       <p class="legenda-vertical">Desde 2006 · Oriri desde 2020</p>
       <figure class="sobre-foto">
-        <div class="ph ph-verde" aria-hidden="true"><svg><use href="#i-traco"/></svg><span>Bastidores culturais</span></div>
-        <img src="imagens/institucional.jpg" alt="Bastidores de um projeto produzido pela Oriri" loading="lazy" onerror="this.remove()">
+        <img src="imagens/quem-somos-01.jpg" alt="Card da Oriri: 1. Elaboração de projetos e 2. Produção executiva" width="1080" height="1350" loading="lazy">
       </figure>
     </div>
     <div class="sobre-txt revela">
@@ -110,6 +111,28 @@
       </dl>
     </div>
   </div>
+
+  <div class="wrap carrossel revela" data-carrossel>
+    <div class="carrossel-topo">
+      <div>
+        <p class="rotulo">Trajetória e metodologia</p>
+        <h3 class="carrossel-titulo">Como a Oriri <em>trabalha</em></h3>
+      </div>
+      <div class="carrossel-setas">
+        <button type="button" class="seta" data-car-ant aria-label="Card anterior"><svg class="ic"><use href="#i-anterior"/></svg></button>
+        <button type="button" class="seta" data-car-prox aria-label="Próximo card"><svg class="ic"><use href="#i-proximo"/></svg></button>
+      </div>
+    </div>
+    <ul class="carrossel-trilho" data-car-trilho tabindex="0" aria-label="Cards da trajetória e metodologia da Oriri">
+        <li class="car-item"><button type="button" class="car-btn" data-lightbox="imagens/quem-somos.jpg" data-legenda="Essa é a Oriri Agência Cultural"><img src="imagens/quem-somos.jpg" alt="Essa é a Oriri Agência Cultural" loading="lazy" width="1080" height="1350"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li class="car-item"><button type="button" class="car-btn" data-lightbox="imagens/quem-somos-01.jpg" data-legenda="1 · Elaboração de projetos e 2 · Produção executiva"><img src="imagens/quem-somos-01.jpg" alt="1 · Elaboração de projetos e 2 · Produção executiva" loading="lazy" width="1080" height="1350"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li class="car-item"><button type="button" class="car-btn" data-lightbox="imagens/quem-somos-02.jpg" data-legenda="3 · Agenciamento artístico"><img src="imagens/quem-somos-02.jpg" alt="3 · Agenciamento artístico" loading="lazy" width="1080" height="1350"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li class="car-item"><button type="button" class="car-btn" data-lightbox="imagens/quem-somos-03.jpg" data-legenda="4 · Vendas institucionais e 5 · Consultorias e formações"><img src="imagens/quem-somos-03.jpg" alt="4 · Vendas institucionais e 5 · Consultorias e formações" loading="lazy" width="1080" height="1350"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li class="car-item"><button type="button" class="car-btn" data-lightbox="imagens/quem-somos-04.jpg" data-legenda="6 · Captação de recursos"><img src="imagens/quem-somos-04.jpg" alt="6 · Captação de recursos" loading="lazy" width="1080" height="1350"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li class="car-item"><button type="button" class="car-btn" data-lightbox="imagens/quem-somos-05.png" data-legenda="Aqui, entregamos resultados"><img src="imagens/quem-somos-05.png" alt="Aqui, entregamos resultados" loading="lazy" width="1080" height="1350"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li class="car-item"><button type="button" class="car-btn" data-lightbox="imagens/quem-somos-06.jpg" data-legenda="Gostou? Fale com a Oriri"><img src="imagens/quem-somos-06.jpg" alt="Gostou? Fale com a Oriri" loading="lazy" width="1080" height="1350"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+    </ul>
+  </div>
 </section>
 
 <!-- ============ SERVIÇOS ============ -->
@@ -120,10 +143,10 @@
       <h2 class="titulo">Da pré à <em>pós-produção</em>.</h2>
     </div>
     <ol class="servicos-lista">
-      <li class="revela"><span class="serv-num">01</span><h3>Elaboração e Gestão de Projetos Culturais</h3><p>Escrita para editais (ProAC, Funarte, Sesc, Lei Rouanet, Ibermúsicas), captação de recursos, prestação de contas e readequações.</p></li>
-      <li class="revela"><span class="serv-num">02</span><h3>Produção Executiva</h3><p>Da pré à pós-produção: planejamento, logística, equipe técnica e execução completa de eventos, festivais e espetáculos.</p></li>
-      <li class="revela"><span class="serv-num">03</span><h3>Agenciamento e Circulação Artística</h3><p>Venda de shows, espetáculos teatrais, circo, dança, oficinas e turnês.</p></li>
-      <li class="revela"><span class="serv-num">04</span><h3>Formação e Consultoria</h3><p>Oficinas de captação de recursos e consultoria para agentes culturais e gestão pública.</p></li>
+      <li class="revela"><span class="serv-num">01</span><h3>Elaboração e Gestão de Projetos Culturais</h3><p>Escrita para editais (ProAC, Funarte, Sesc, Lei Rouanet, Ibermúsicas), captação de recursos, prestação de contas e readequações.</p><figure class="serv-video"><video controls playsinline preload="metadata" src="videos/nathalia-projeto-aprovado-venda.mp4#t=0.1"></video><figcaption>Dúvida frequente: projeto aprovado em edital pode ser vendido como obra artística?</figcaption></figure></li>
+      <li class="revela"><span class="serv-num">02</span><h3>Produção Executiva</h3><p>Da pré à pós-produção: planejamento, logística, equipe técnica e execução completa de eventos, festivais e espetáculos.</p><figure class="serv-video"><video controls playsinline preload="metadata" src="videos/dicionario-producao.mp4#t=0.1"></video><figcaption>Na prática: Produção Executiva, Produção Local e Assistência</figcaption></figure></li>
+      <li class="revela"><span class="serv-num">03</span><h3>Agenciamento e Circulação Artística</h3><p>Venda de shows, espetáculos teatrais, circo, dança, oficinas e turnês.</p><figure class="serv-video serv-img"><button type="button" class="car-btn" data-lightbox="imagens/quem-somos-02.jpg" data-legenda="3 · Agenciamento artístico"><img src="imagens/quem-somos-02.jpg" alt="Card da Oriri sobre agenciamento artístico" loading="lazy" width="1080" height="1350"></button><figcaption>Representamos artistas, grupos e coletivos para conectar obras a contratantes</figcaption></figure></li>
+      <li class="revela"><span class="serv-num">04</span><h3>Formação e Consultoria</h3><p>Oficinas de captação de recursos e consultoria para agentes culturais e gestão pública.</p><figure class="serv-video"><video controls playsinline preload="metadata" src="videos/nathalia-gestao-publica-recursos.mp4#t=0.1"></video><figcaption>Cultura e Gestão Pública: como estruturar e buscar recursos</figcaption></figure></li>
     </ol>
   </div>
 </section>
@@ -134,22 +157,22 @@
     <p class="manifesto-txt revela">Existimos para que o <em>fazer artístico não pare</em> e para que os <em>recursos cheguem até o artista</em>, desburocratizando editais e captação.</p>
   </div>
   <!-- Parallax horizontal: as fileiras andam conforme a rolagem (script.js duplica os cards para não abrir buraco).
-       Fotos reais: salve em imagens/ como faixa-01.jpg … faixa-08.jpg -->
+       Fotos: imagens/ (Espetáculos, Patrimônio, Rodas de conversa, Festivais / Oficinas, Literatura, Bastidores, Formação) -->
   <div class="faixas" aria-hidden="true">
     <div class="faixa" data-faixa="direita">
       <div class="faixa-trilho">
-        <div class="tile"><div class="ph ph-terra"><span>Espetáculos</span></div><img src="imagens/faixa-01.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="tile"><div class="ph ph-cafe"><span>Patrimônio</span></div><img src="imagens/faixa-02.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="tile"><div class="ph ph-areia"><span>Rodas de conversa</span></div><img src="imagens/faixa-03.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="tile"><div class="ph ph-ocre"><span>Festivais</span></div><img src="imagens/faixa-04.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="tile"><img src="imagens/sois.png" alt="" loading="lazy"><span class="tile-rotulo">Espetáculos</span></div>
+        <div class="tile"><img src="imagens/ekaabo-01.jpg" alt="" loading="lazy"><span class="tile-rotulo">Patrimônio</span></div>
+        <div class="tile"><img src="imagens/espetaculo-01.png" alt="" loading="lazy"><span class="tile-rotulo">Rodas de conversa</span></div>
+        <div class="tile"><img src="imagens/espetaculo-02.jpg" alt="" loading="lazy"><span class="tile-rotulo">Festivais</span></div>
       </div>
     </div>
     <div class="faixa" data-faixa="esquerda">
       <div class="faixa-trilho">
-        <div class="tile"><div class="ph ph-ocre"><span>Oficinas</span></div><img src="imagens/faixa-05.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="tile"><div class="ph ph-cafe"><span>Literatura</span></div><img src="imagens/faixa-06.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="tile"><div class="ph ph-terra"><span>Bastidores</span></div><img src="imagens/faixa-07.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="tile"><div class="ph ph-areia"><span>Formação</span></div><img src="imagens/faixa-08.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="tile"><img src="imagens/oficinas-01.webp" alt="" loading="lazy"><span class="tile-rotulo">Oficinas</span></div>
+        <div class="tile"><img src="imagens/quem-somos-04.jpg" alt="" loading="lazy"><span class="tile-rotulo">Literatura</span></div>
+        <div class="tile"><img src="imagens/espetaculo-03.jpg" alt="" loading="lazy"><span class="tile-rotulo">Bastidores</span></div>
+        <div class="tile"><img src="imagens/rider-tecnico.png" alt="" loading="lazy"><span class="tile-rotulo">Formação</span></div>
       </div>
     </div>
   </div>
@@ -193,6 +216,15 @@
       <li class="revela"><span class="mais">+ de</span><p class="num" data-conta="50">0</p><p class="num-leg">Projetos aprovados e geridos em editais públicos</p></li>
       <li class="revela"><span class="mais">+ de</span><p class="num" data-conta="30">0</p><p class="num-leg">Profissionais no coletivo</p></li>
     </ul>
+    <div class="prova revela">
+      <p class="rotulo">Conquistas recentes</p>
+      <ul class="prova-grade">
+        <li><button type="button" class="car-btn" data-lightbox="imagens/o-que-fazemos.jpg" data-legenda="O que nós fazemos?"><img src="imagens/o-que-fazemos.jpg" alt="O que nós fazemos?" loading="lazy"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li><button type="button" class="car-btn" data-lightbox="imagens/proac-aprovado-01.png" data-legenda="PROACs aprovados pela Oriri em 2026"><img src="imagens/proac-aprovado-01.png" alt="PROACs aprovados pela Oriri em 2026" loading="lazy"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li><button type="button" class="car-btn" data-lightbox="imagens/proac-aprovado-02.png" data-legenda="3 projetos aprovados, 2 suplentes e 3 linguagens contempladas"><img src="imagens/proac-aprovado-02.png" alt="3 projetos aprovados, 2 suplentes e 3 linguagens contempladas" loading="lazy"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+        <li><button type="button" class="car-btn" data-lightbox="imagens/proac-aprovado-06.png" data-legenda="Também conquistamos projetos suplentes"><img src="imagens/proac-aprovado-06.png" alt="Também conquistamos projetos suplentes" loading="lazy"><span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></li>
+      </ul>
+    </div>
     <div class="onde revela">
       <p><span>Contratações constantes</span>SESC · SESI · SENAC · Oficinas Culturais · Secretaria de Cultura do Estado de SP</p>
       <p><span>Circulação internacional</span>Espanha · Bolívia</p>
@@ -227,9 +259,11 @@
       </div>
       <a class="link-seta" href="https://www.instagram.com/nath.oriri/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>@nath.oriri</a>
     </div>
-    <figure class="fund-foto revela">
-      <div class="ph ph-cafe" aria-hidden="true"><svg><use href="#i-traco"/></svg><span>Foto da Nathália<br>em palco / ambiente cultural</span></div>
-      <img src="imagens/nathalia-palco.jpg" alt="Nathália Fernandes da Silva em ambiente cultural" loading="lazy" onerror="this.remove()">
+    <figure class="fund-video revela">
+      <p class="fund-video-tit"><span>Assista</span>Por que a Oriri existe · <em>Como Viver de Arte</em></p>
+      <div class="fund-video-quadro">
+        <video controls playsinline preload="metadata" poster="imagens/nathalia.jpg" src="videos/nathalia-apresentacao.mp4"></video>
+      </div>
       <figcaption>Autora de “Como Viver de Arte”</figcaption>
     </figure>
   </div>
@@ -241,9 +275,15 @@
     <svg class="cta-traco" aria-hidden="true"><use href="#i-traco"/></svg>
     <h2 class="cta-titulo">Sua proposta merece <em>oportunidade</em>.</h2>
     <p>Tem um projeto para inscrever em edital, um espetáculo para circular ou quer investir em cultura com marketing cultural? A gente cuida do caminho, da pré à pós-produção.</p>
+    <div class="cta-linha">
+    <figure class="cta-video">
+      <video autoplay muted loop playsinline preload="auto" src="videos/oriri-vem-com-a-gente.mp4" aria-label="Stop motion Oriri: vem com a gente"></video>
+      <figcaption>Vem com a gente</figcaption>
+    </figure>
     <div class="cta-acoes">
       <a class="pilula pilula-terra pilula-g" href="#contato" data-whats="Olá, Oriri! Quero conversar sobre um projeto cultural."><svg class="ic"><use href="#i-whats"/></svg>Conversar no WhatsApp</a>
       <a class="pilula pilula-verde-linha pilula-g" href="https://www.instagram.com/oririagenciacultural/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>@oririagenciacultural</a>
+    </div>
     </div>
     <p class="cta-email">ou escreva para <a href="mailto:producao@oririagenciacultural.com.br">producao@oririagenciacultural.com.br</a></p>
   </div>
@@ -288,6 +328,13 @@
   </div>
 </footer>
 
+<!-- ============ LIGHTBOX (ampliar cards) ============ -->
+<dialog class="lightbox" data-lb aria-label="Imagem ampliada">
+  <button class="modal-fechar" type="button" data-lb-fechar aria-label="Fechar imagem"><svg><use href="#i-x"/></svg></button>
+  <img data-lb-img alt="">
+  <p data-lb-legenda></p>
+</dialog>
+
 <!-- ============ MODAL DO PROJETO ============ -->
 <dialog class="modal" data-modal aria-labelledby="modal-titulo">
   <div class="modal-caixa">
@@ -305,13 +352,13 @@
       <p data-m-resumo></p>
       <h4>Ficha técnica</h4>
       <dl class="ficha" data-m-ficha></dl>
-      <h4>Galeria e vídeo</h4>
+      <h4 data-m-galeria-tit>Galeria e vídeo</h4>
       <div class="modal-galeria" data-m-galeria></div>
       <a class="pilula pilula-terra" href="#contato" data-m-whats>Quero um projeto assim <svg class="ic"><use href="#i-seta"/></svg></a>
     </div>
   </div>
 </dialog>
 
-<script src="script.js?v=2026-11-28-base"></script>
+<script src="script.js?v=2026-11-28-midia"></script>
 </body>
 </html>
