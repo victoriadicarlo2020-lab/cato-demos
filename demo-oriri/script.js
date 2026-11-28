@@ -134,7 +134,9 @@
     q('[data-m-ficha]').innerHTML = ficha.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('');
 
     var midia = (p.videos || []).map(function (v, i) {
-      return '<figure class="m-video"><video controls playsinline preload="metadata" src="videos/' + v + '#t=0.1" aria-label="' + esc(p.titulo + ', vídeo ' + (i + 1)) + '"></video></figure>';
+      return '<figure class="m-video"><button type="button" class="m-video-btn" data-vlb-src="videos/' + v + '" aria-label="' + esc('Assistir: ' + p.titulo + ', vídeo ' + (i + 1)) + '">' +
+        '<video muted playsinline preload="metadata" tabindex="-1" src="videos/' + v + '#t=0.1"></video>' +
+        '<span class="m-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></button></figure>';
     }).concat((p.fotos || []).map(function (f, i) {
       return '<figure class="m-foto"><button type="button" class="car-btn" data-lightbox="imagens/' + f + '" data-legenda="' + esc(p.titulo) + '">' +
         img(f, p.titulo + ', foto ' + (i + 1), true) + '<span class="car-zoom" aria-hidden="true"><svg class="ic"><use href="#i-ampliar"/></svg></span></button></figure>';
@@ -148,6 +150,7 @@
     w.setAttribute('data-whats', 'Olá, Oriri! Vi o projeto "' + p.titulo + '" no site e quero conversar sobre um projeto.');
     prepararWhats(modal);
     ultimoFoco = document.activeElement;
+    document.querySelectorAll('video[data-auto]').forEach(function (v) { if (!v.muted) { v.pause(); v.muted = true; } });
     modal.showModal();
     document.body.classList.add('modal-aberto');
     q('.modal-caixa').scrollTop = 0;
@@ -256,18 +259,113 @@
     pl.querySelectorAll('[data-pl-src]').forEach(function (b) {
       b.addEventListener('click', function () {
         pl.querySelectorAll('[data-pl-src]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        var tocando = !video.paused;
         video.pause();
         video.src = b.getAttribute('data-pl-src') + '#t=0.1';
         leg.textContent = b.getAttribute('data-pl-leg');
+        if (tocando) video.play().catch(function () {});
       });
     });
   });
 
-  /* ---------- Vídeos: um toca por vez ---------- */
-  document.addEventListener('play', function (e) {
-    if (!e.target.controls) return; // o stop motion em loop (sem som) não interrompe os outros
-    document.querySelectorAll('video[controls]').forEach(function (v) { if (v !== e.target) v.pause(); });
-  }, true);
+  /* =========================================================
+     VÍDEOS · REGRA 1 — vídeos das seções da página
+     Tocam sem som quando entram na tela (45% visível) e pausam/mutam ao sair.
+     Botão "Ativar som": liga o áudio, volta ao início e silencia os demais.
+     ========================================================= */
+  var autos = Array.prototype.slice.call(document.querySelectorAll('video[data-auto]'));
+
+  function rotuloSom(v) {
+    if (!v._botaoSom) return;
+    v._botaoSom.textContent = v.muted ? '🔊 Ativar som' : '🔇 Mutar';
+    v._botaoSom.setAttribute('aria-pressed', String(!v.muted));
+  }
+  function silenciar(v) { v.pause(); v.muted = true; rotuloSom(v); }
+  function silenciarOutros(atual) {
+    document.querySelectorAll('video').forEach(function (v) { if (v !== atual && (!v.paused || !v.muted)) silenciar(v); });
+  }
+
+  autos.forEach(function (v) {
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    if (v.hasAttribute('data-sem-som')) return; // stop motion sem faixa de áudio: só o controle por rolagem
+    var caixa = v.parentNode;
+    if (!caixa.classList.contains('vid-caixa')) {
+      caixa = document.createElement('div');
+      caixa.className = 'vid-caixa';
+      v.parentNode.insertBefore(caixa, v);
+      caixa.appendChild(v);
+    }
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vid-som';
+    caixa.appendChild(b);
+    v._botaoSom = b;
+    rotuloSom(v);
+    b.addEventListener('click', function () {
+      if (v.muted) {
+        silenciarOutros(v);
+        v.muted = false;
+        v.currentTime = 0;
+        v.play().catch(function () {});
+      } else {
+        v.muted = true;
+      }
+      rotuloSom(v);
+    });
+    // som ligado pelos controles nativos também silencia os demais
+    v.addEventListener('volumechange', function () {
+      if (!v.muted) silenciarOutros(v);
+      rotuloSom(v);
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var obsVideo = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        var v = e.target;
+        v._visivel = e.isIntersecting;
+        if (e.isIntersecting) {
+          if (!document.querySelector('dialog[open]')) v.play().catch(function () {});
+        } else {
+          silenciar(v);
+        }
+      });
+    }, { threshold: 0.45 });
+    autos.forEach(function (v) { obsVideo.observe(v); });
+  }
+
+  /* =========================================================
+     VÍDEOS · REGRA 2 — vídeos dentro dos modais de Projetos
+     Miniatura com "play"; ao clicar abre um lightbox acima do modal,
+     com som. Fechar (×, fundo ou ESC) pausa e volta para o mesmo modal.
+     ========================================================= */
+  var vlb = document.querySelector('[data-vlb]');
+  var vlbVideo = vlb.querySelector('[data-vlb-video]');
+  var vlbOrigem = null;
+  modal.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vlb-src]');
+    if (!b) return;
+    vlbOrigem = b;
+    silenciarOutros(null);
+    vlbVideo.src = b.getAttribute('data-vlb-src');
+    vlbVideo.muted = false;
+    vlb.showModal();
+    vlbVideo.play().catch(function () {});
+  });
+  function fecharVlb() { if (vlb.open) vlb.close(); }
+  vlb.querySelector('[data-vlb-fechar]').addEventListener('click', fecharVlb);
+  vlb.addEventListener('click', function (e) { if (e.target === vlb) fecharVlb(); });
+  vlb.addEventListener('cancel', function (e) { e.preventDefault(); e.stopPropagation(); fecharVlb(); }); // ESC fecha só o vídeo
+  // ao fechar o modal do projeto, os vídeos da página que estão na tela voltam a tocar (sem som)
+  modal.addEventListener('close', function () {
+    autos.forEach(function (v) { if (v._visivel) v.play().catch(function () {}); });
+  });
+  vlb.addEventListener('close', function () {
+    vlbVideo.pause();
+    vlbVideo.removeAttribute('src');
+    vlbVideo.load();
+    if (vlbOrigem) vlbOrigem.focus();
+  });
 
   prepararWhats();
 
