@@ -583,3 +583,20 @@ video{display:block;width:100%;background:var(--verde-3)}
   .cta-linha .cta-acoes{flex-direction:column;align-items:stretch;width:100%}
   .cta-emblema{width:112px}
 }
+
+/* ---------- Carrossel: 2º card recriado em HTML/CSS (mesmo quadro 4:5, cantos retos) ---------- */
+.carrossel .car-btn.card-html{cursor:zoom-in;text-align:left;container-type:inline-size;background:#7A1E1E}
+.card-oriri{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:9cqw 7cqw 6cqw;background:#7A1E1E;color:#fff;border-radius:0}
+.co-bloco{display:flex;align-items:flex-start;gap:3.5cqw}
+.co-bloco-2{align-items:flex-end;text-align:right}
+.co-num{flex:none;font:300 34cqw/.78 var(--serif);color:#fff}
+.co-txt strong{display:block;margin-bottom:2.4cqw;font:600 4.6cqw/1.1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.co-txt p{margin:0;font:400 3.55cqw/1.32 var(--sans);color:rgba(255,255,255,.92)}
+.co-bloco-1 .co-txt{padding-top:1cqw}
+.co-bloco-2 .co-txt{padding-bottom:1cqw}
+.co-pontos{display:flex;justify-content:center;gap:1.6cqw}
+.co-pontos i{width:2cqw;height:2cqw;border:1px solid rgba(255,255,255,.85);border-radius:50%}
+.co-pontos i.on{background:#fff}
+
+/* foto principal de Quem Somos: cantos retos (a curva cortava "PROJETOS") */
+.sobre-foto{border-radius:8px}
