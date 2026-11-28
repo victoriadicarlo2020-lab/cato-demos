@@ -34,7 +34,7 @@
       capa: 'funk-fockers-foto-04.png', fotos: ['funk-fockers-foto-01.png', 'funk-fockers-foto-02.png', 'funk-fockers-foto-03.png', 'funk-fockers-foto-04.png', 'proac-aprovado-03.png'],
       videos: ['funk-fockers-01.mp4', 'funk-fockers-02.mp4'] },
     { id: 'madame-m', titulo: 'Madame M', grupo: 'Cia. Teatro de Riscos', categoria: 'Teatro · Circo', edital: 'Edital Território SESI-SP (2024) · Viagem Teatral SESI · ProAC Editais', ano: '2024', cor: 'cafe',
-      capa: 'madame-m-01.png', fotos: ['madame-m-01.png', 'madame-m-02.png', 'madame-m-03.png', 'madame-m-04.png', 'madame-m-05.png', 'madame-m-06.png', 'madame-m-07.png'],
+      capa: 'madame-m-05.png', fotos: ['madame-m-01.png', 'madame-m-02.png', 'madame-m-03.png', 'madame-m-04.png', 'madame-m-05.png', 'madame-m-06.png', 'madame-m-07.png'],
       descricao: 'Criação cênica original, híbrida e musical destinada às infâncias. Madame M vive pelas ruas de uma cidade qualquer e carrega, em seu carrinho, objetos carregados de memória, afeto e imaginação. Com classificação livre e linguagem não verbal, amplia o acesso para pessoas surdas e com deficiência auditiva.' },
     { id: 'boccaccione', titulo: 'Cia. Teatral Boccaccione · Repertório & Circulação', grupo: 'Cia. Teatral Boccaccione', categoria: 'Teatro', edital: 'ProAC · Circuito TUSP', ano: '', cor: 'terra',
       capa: 'boccaccione-07.png', fotos: ['boccaccione-01.png', 'boccaccione-02.png', 'boccaccione-03.png', 'boccaccione-04.png', 'boccaccione-05.png', 'boccaccione-06.png', 'boccaccione-07.png'] },
@@ -44,7 +44,7 @@
     { id: 'afrocirco-saberes', titulo: 'AfroCirco: Saberes em Encruzilhada', grupo: '', categoria: 'Circo', edital: 'ProAC PNAB Nº 31/2025 · Apoio a espetáculos ou números de circo', ano: '', cor: 'terra',
       capa: 'espetaculo-02.jpg', fotos: ['proac-aprovado-05.png'] },
     { id: 'auto-retrato', titulo: 'Auto Retrato, Alvo Retrato: Processos Presentes em Circulação', grupo: '', categoria: 'Artes visuais', edital: 'ProAC PNAB Nº 26/2025 · Apoio à circulação de exposição de artes visuais', ano: '', cor: 'areia',
-      capa: 'oficinas-01.webp', fotos: ['proac-aprovado-04.png'] },
+      capa: 'oficinas-01.webp', capaPos: 'right center', fotos: ['proac-aprovado-04.png'] },
     { id: 'acervo-cedep', titulo: 'Digitalização do Acervo CEDEP – Cerâmica São Luiz', grupo: 'ONG Vivacidade', categoria: 'Memória e patrimônio', edital: 'ProAC LAB · Lei Aldir Blanc', ano: '', cor: 'areia',
       capa: 'projetos.png', descricao: 'A Cerâmica é ponto de cultura.' },
     { id: 'afrocirco', titulo: 'AfroCirco: Rir, Resistir e Recriar', grupo: '', categoria: 'Circo', edital: 'Rumos Itaú Cultural', ano: '2023–2024', cor: 'ocre' },
@@ -64,7 +64,12 @@
   function img(arq, alt, lazy) {
     return '<img src="imagens/' + arq + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + '>';
   }
-  function capa(p, lazy) { return p.capa ? img(p.capa, p.titulo, lazy) : ph(p.cor, p.categoria); }
+  function capa(p, lazy) {
+    if (!p.capa) return ph(p.cor, p.categoria);
+    var tag = img(p.capa, p.titulo, lazy);
+    // capaPos: enquadramento próprio da capa no card (ex.: '85% center')
+    return p.capaPos && lazy ? tag.replace('<img ', '<img style="object-position:' + p.capaPos + '" ') : tag;
+  }
 
   /* ---------- Monta os cards ---------- */
   var grade = document.querySelector('[data-grade]');
