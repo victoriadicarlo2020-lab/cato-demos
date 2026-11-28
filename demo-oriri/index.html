@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="styles.css?v=2026-11-28-capas">
+<link rel="stylesheet" href="styles.css?v=2026-11-28-videos2">
 </head>
 <body>
 
@@ -103,7 +103,13 @@
       <h2 class="titulo">Da produtora de 2006 ao <em>coletivo</em> de hoje.</h2>
       <div class="divisor" aria-hidden="true"><span></span></div>
       <p class="sobre-impacto">Começamos em 2006/2007 como Nathália Fernandes da Silva · Produção Cultural ME. Em 2020, diante dos desafios da pandemia, nos consolidamos como <strong>Oriri Agência Cultural</strong>.</p>
-      <p class="sobre-apoio">Hoje somos um coletivo multidisciplinar com mais de 30 profissionais em produção, comunicação, marketing, assessoria jurídica e contábil, consultoria e formação para gestão pública e agentes culturais. Atendemos artistas, produtores, empresas interessadas em marketing cultural e o público que ama arte, com comunicação não violenta, agilidade, economia colaborativa e gestão humana de pessoas.</p>
+      <div class="sobre-historia">
+        <figure class="sobre-video">
+          <video controls playsinline preload="metadata" src="videos/apresentacao-oriri.mp4#t=0.1"></video>
+          <figcaption>O que significa Oriri? Conheça a origem e o propósito da agência</figcaption>
+        </figure>
+        <p class="sobre-apoio">Hoje somos um coletivo multidisciplinar com mais de 30 profissionais em produção, comunicação, marketing, assessoria jurídica e contábil, consultoria e formação para gestão pública e agentes culturais. Atendemos artistas, produtores, empresas interessadas em marketing cultural e o público que ama arte, com comunicação não violenta, agilidade, economia colaborativa e gestão humana de pessoas.</p>
+      </div>
       <dl class="mvv">
         <div><dt>Missão</dt><dd>Captar recursos monetários para viabilizar projetos de grupos e organizações de trajetória consolidada, garantindo boa experiência entre contratantes e artistas.</dd></div>
         <div><dt>Visão</dt><dd>Potencializar a continuidade na pesquisa e atuação de grupos e organizações culturais por meio da captação de recursos.</dd></div>
@@ -143,7 +149,16 @@
       <h2 class="titulo">Da pré à <em>pós-produção</em>.</h2>
     </div>
     <ol class="servicos-lista">
-      <li class="revela"><span class="serv-num">01</span><h3>Elaboração e Gestão de Projetos Culturais</h3><p>Escrita para editais (ProAC, Funarte, Sesc, Lei Rouanet, Ibermúsicas), captação de recursos, prestação de contas e readequações.</p><figure class="serv-video"><video controls playsinline preload="metadata" src="videos/nathalia-projeto-aprovado-venda.mp4#t=0.1"></video><figcaption>Dúvida frequente: projeto aprovado em edital pode ser vendido como obra artística?</figcaption></figure></li>
+      <li class="revela"><span class="serv-num">01</span><h3>Elaboração e Gestão de Projetos Culturais</h3><p>Escrita para editais (ProAC, Funarte, Sesc, Lei Rouanet, Ibermúsicas), captação de recursos, prestação de contas e readequações.</p><figure class="serv-video serv-playlist" data-playlist>
+        <div class="playlist-quadro">
+          <video controls playsinline preload="metadata" src="videos/curadoria-oriri.mp4#t=0.1" data-pl-video></video>
+          <div class="playlist-abas" role="group" aria-label="Escolher vídeo">
+            <button type="button" aria-pressed="true" data-pl-src="videos/curadoria-oriri.mp4" data-pl-leg="Curadoria e memória: por que registrar e estruturar cada etapa faz a diferença">Curadoria</button>
+            <button type="button" aria-pressed="false" data-pl-src="videos/nathalia-projeto-aprovado-venda.mp4" data-pl-leg="Dúvida frequente: projeto aprovado em edital pode ser vendido como obra artística?">Projeto aprovado</button>
+          </div>
+        </div>
+        <figcaption data-pl-leg-alvo>Curadoria e memória: por que registrar e estruturar cada etapa faz a diferença</figcaption>
+      </figure></li>
       <li class="revela"><span class="serv-num">02</span><h3>Produção Executiva</h3><p>Da pré à pós-produção: planejamento, logística, equipe técnica e execução completa de eventos, festivais e espetáculos.</p><figure class="serv-video"><video controls playsinline preload="metadata" src="videos/dicionario-producao.mp4#t=0.1"></video><figcaption>Na prática: Produção Executiva, Produção Local e Assistência</figcaption></figure></li>
       <li class="revela"><span class="serv-num">03</span><h3>Agenciamento e Circulação Artística</h3><p>Venda de shows, espetáculos teatrais, circo, dança, oficinas e turnês.</p><figure class="serv-video"><video controls playsinline preload="metadata" src="videos/nathalia-apresentacao.mp4#t=0.1"></video><figcaption>Por que a Oriri existe: Nathália Fernandes apresenta o agenciamento e a circulação de obras</figcaption></figure></li>
       <li class="revela"><span class="serv-num">04</span><h3>Formação e Consultoria</h3><p>Oficinas de captação de recursos e consultoria para agentes culturais e gestão pública.</p><figure class="serv-video"><video controls playsinline preload="metadata" src="videos/nathalia-gestao-publica-recursos.mp4#t=0.1"></video><figcaption>Cultura e Gestão Pública: como estruturar e buscar recursos</figcaption></figure></li>
@@ -234,6 +249,16 @@
       <li class="revela"><span class="mais">+ de</span><p class="num" data-conta="50">0</p><p class="num-leg">Projetos aprovados e geridos em editais públicos</p></li>
       <li class="revela"><span class="mais">+ de</span><p class="num" data-conta="30">0</p><p class="num-leg">Profissionais no coletivo</p></li>
     </ul>
+    <div class="premio revela">
+      <figure class="premio-video">
+        <video controls playsinline preload="metadata" src="videos/concurso-oriri-2026.mp4#t=0.1"></video>
+      </figure>
+      <div class="premio-txt">
+        <p class="premio-selo"><span>2º</span>Lugar</p>
+        <h3>2º Lugar · Projeto Legado 2026 <small>(Instituto Legado)</small></h3>
+        <p>Após meses de formação em impacto, estratégia e inovação social promovidos pelo Instituto Legado, a Oriri Agência Cultural conquistou o 2º lugar no Projeto Legado 2026, reafirmando nossa potência na busca por como bem viver de arte.</p>
+      </div>
+    </div>
     <div class="prova revela">
       <p class="rotulo">Conquistas recentes</p>
       <ul class="prova-grade">
@@ -257,6 +282,11 @@
       <p class="rotulo">Fundadora e CEO</p>
       <h2 class="titulo">Nathália <em>Fernandes</em> da Silva</h2>
       <p class="fund-perfil">Atriz, palhaça, diretora, docente e produtora cultural especialista em captação e gestão de recursos. Pesquisadora em Economia Solidária e Cultura e autora do livro <em>“Como Viver de Arte”</em>. <span class="drt">DRT 29.743/SP</span></p>
+      <ul class="conquistas" aria-label="Conquistas de Nathália Fernandes">
+        <li class="conquista-destaque">2º Lugar · Projeto Legado 2026 <small>(Instituto Legado)</small></li>
+        <li>Autora de “Como Viver de Arte”</li>
+        <li>Mestre em Ciência, Tecnologia e Sociedade · UFSCar</li>
+      </ul>
       <div class="fund-blocos">
         <div>
           <h3>Formação</h3>
@@ -377,6 +407,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=2026-11-28-capas"></script>
+<script src="script.js?v=2026-11-28-videos2"></script>
 </body>
 </html>
