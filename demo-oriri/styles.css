@@ -483,3 +483,25 @@ video{display:block;width:100%;background:var(--verde-3)}
 .serv-galeria li{border-radius:6px;overflow:hidden}
 .serv-galeria .car-btn{aspect-ratio:1}
 .serv-galeria .car-btn img{height:100%;object-fit:cover}
+
+/* ---------- Ajustes: carrossel, pilares e faixa de atuação ---------- */
+/* todos os cards do carrossel no mesmo quadro 4:5 (o card quase quadrado é reenquadrado pelo centro) */
+.car-item .car-btn{aspect-ratio:4/5}
+.car-item .car-btn img{height:100%;object-fit:cover;object-position:50% 50%}
+/* pilares: vídeos na mesma linha e altura */
+.servicos-lista li{height:100%}
+.serv-video{display:flex;flex-direction:column}
+.serv-video video{aspect-ratio:9/16;height:auto;max-height:none}
+.serv-video figcaption{min-height:5.8em}
+/* faixa de atuação de ponta a ponta */
+.atuacao{padding:0 0 clamp(70px,9vw,120px);overflow:hidden}
+.atuacao .mural-trilho{gap:clamp(10px,1.2vw,16px)}
+.atuacao-item{height:clamp(200px,24vw,320px);aspect-ratio:auto;border-radius:14px}
+.atuacao-item img{width:auto;height:100%}
+.serv-video video{height:clamp(400px,32vw,460px);aspect-ratio:auto;width:100%;object-fit:cover}
+@media (max-width:600px){.serv-video video{height:auto;aspect-ratio:9/16}}
+/* card "Dicionário Oriri: Rider Técnico" inteiro dentro do tile, sem corte */
+.tile-inteiro{background:#ECE8E4}
+.tile-inteiro img{object-fit:contain;object-position:50% 50%}
+.tile-inteiro::after{background:none}
+@media (min-width:601px){.serv-video video{width:min(100%,260px)}}
