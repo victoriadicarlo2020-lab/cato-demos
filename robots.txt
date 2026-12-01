@@ -1,0 +1,5 @@
+# Cato Mídias · cato-demos
+# Propostas comerciais não devem aparecer em buscadores.
+User-agent: *
+Disallow: /proposta-sublima/
+Disallow: /proposta-multilojas/

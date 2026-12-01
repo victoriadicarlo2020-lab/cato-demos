@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casa Oliva · Cozinha de Família | Prévia Cato Mídias</title>
 <meta name="description" content="Modelo de site para restaurantes, pizzarias e cafeterias. Prévia desenvolvida pela Cato Mídias.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F6EFE2">
 <!-- garante a barra no fim da rota (/modelo-restaurante/) para os caminhos relativos funcionarem em qualquer hospedagem -->
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
@@ -14,13 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-tailwind.config={theme:{extend:{
-  colors:{creme:'#F6EFE2',papel:'#FFFBF3',oliva:'#5E6B3A',olivaesc:'#46512A',terra:'#B4643C',tinta:'#2B2921',zap:'#25D366',ambar:'#FCA001',verm:'#B70223'},
-  fontFamily:{sans:['Montserrat','Arial','sans-serif']}
-}}};
-</script>
+<link rel="stylesheet" href="tailwind.css">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -35,7 +29,7 @@ tailwind.config={theme:{extend:{
 <!-- ============ HERO ============ -->
 <section class="relative isolate overflow-hidden" aria-labelledby="h-hero">
   <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=75"
-       onerror="this.onerror=null;this.src='../assets/portfolio/cascata-quintino-ii/foto-01.jpg'"
+       onerror="this.onerror=null;this.src='../assets/portfolio/cascata-quintino-ii/foto-01.webp'"
        alt="" class="absolute inset-0 -z-20 h-full w-full object-cover" fetchpriority="high">
   <div class="veu absolute inset-0 -z-10" aria-hidden="true"></div>
 
@@ -81,7 +75,7 @@ tailwind.config={theme:{extend:{
       <!-- Cada card: troque foto, nome, descrição e preço. data-prato/data-preco montam a mensagem do WhatsApp. -->
       <article class="flex flex-col overflow-hidden rounded-[28px] bg-papel shadow-[0_10px_30px_-12px_rgba(43,41,33,.25)] ring-1 ring-tinta/5" data-prato="Pizza Margherita de Longa Fermentação" data-preco="R$ 59,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/marmitaria-nova-brasa/foto-01.jpg'" alt="Pizza margherita com manjericão fresco" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/marmitaria-nova-brasa/foto-01.webp'" alt="Pizza margherita com manjericão fresco" loading="lazy">
           <span class="absolute left-3 top-3 rounded-full bg-terra px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-papel">Mais pedida</span>
         </div>
         <div class="flex flex-1 flex-col p-5">
@@ -96,7 +90,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-[28px] bg-papel shadow-[0_10px_30px_-12px_rgba(43,41,33,.25)] ring-1 ring-tinta/5" data-prato="Lasanha da Nonna" data-preco="R$ 48,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/marmitaria-nova-brasa/foto-02.jpg'" alt="Lasanha gratinada servida quente" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/marmitaria-nova-brasa/foto-02.webp'" alt="Lasanha gratinada servida quente" loading="lazy">
         </div>
         <div class="flex flex-1 flex-col p-5">
           <h3 class="font-display text-2xl leading-tight">Lasanha da Nonna</h3>
@@ -110,7 +104,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-[28px] bg-papel shadow-[0_10px_30px_-12px_rgba(43,41,33,.25)] ring-1 ring-tinta/5" data-prato="Fettuccine ao Funghi" data-preco="R$ 52,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/marmitaria-nova-brasa/foto-03.jpg'" alt="Prato de massa fresca com molho" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/marmitaria-nova-brasa/foto-03.webp'" alt="Prato de massa fresca com molho" loading="lazy">
         </div>
         <div class="flex flex-1 flex-col p-5">
           <h3 class="font-display text-2xl leading-tight">Fettuccine ao Funghi</h3>
@@ -124,7 +118,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-[28px] bg-papel shadow-[0_10px_30px_-12px_rgba(43,41,33,.25)] ring-1 ring-tinta/5" data-prato="Risoto de Limão Siciliano" data-preco="R$ 54,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/marmitaria-nova-brasa/foto-04.jpg'" alt="Risoto cremoso servido no prato" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/marmitaria-nova-brasa/foto-04.webp'" alt="Risoto cremoso servido no prato" loading="lazy">
         </div>
         <div class="flex flex-1 flex-col p-5">
           <h3 class="font-display text-2xl leading-tight">Risoto de Limão Siciliano</h3>
@@ -138,7 +132,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-[28px] bg-papel shadow-[0_10px_30px_-12px_rgba(43,41,33,.25)] ring-1 ring-tinta/5" data-prato="Cappuccino + Bolo do Dia" data-preco="R$ 22,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/cascata-quintino-ii/foto-02.jpg'" alt="Cappuccino com arte no leite" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/cascata-quintino-ii/foto-02.webp'" alt="Cappuccino com arte no leite" loading="lazy">
           <span class="absolute left-3 top-3 rounded-full bg-oliva px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-papel">Café da tarde</span>
         </div>
         <div class="flex flex-1 flex-col p-5">
@@ -153,7 +147,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-[28px] bg-papel shadow-[0_10px_30px_-12px_rgba(43,41,33,.25)] ring-1 ring-tinta/5" data-prato="Tiramisù da Casa" data-preco="R$ 26,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/cascata-quintino-ii/foto-03.jpg'" alt="Fatia de tiramisù com cacau" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/cascata-quintino-ii/foto-03.webp'" alt="Fatia de tiramisù com cacau" loading="lazy">
         </div>
         <div class="flex flex-1 flex-col p-5">
           <h3 class="font-display text-2xl leading-tight">Tiramisù da Casa</h3>

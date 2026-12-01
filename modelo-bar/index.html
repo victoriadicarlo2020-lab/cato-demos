@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Galpão 16 · Bar &amp; Burger | Prévia Cato Mídias</title>
 <meta name="description" content="Modelo de site para bares, choperias e hamburguerias. Prévia desenvolvida pela Cato Mídias.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#16161A">
 <!-- garante a barra no fim da rota (/modelo-bar/) para os caminhos relativos funcionarem em qualquer hospedagem -->
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
@@ -14,13 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-tailwind.config={theme:{extend:{
-  colors:{grafite:'#16161A',grafite2:'#212126',ouro:'#F2B441',creme:'#F3EDE2',zap:'#25D366',ambar:'#FCA001',verm:'#B70223'},
-  fontFamily:{sans:['Montserrat','Arial','sans-serif']}
-}}};
-</script>
+<link rel="stylesheet" href="tailwind.css">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -35,7 +29,7 @@ tailwind.config={theme:{extend:{
 <!-- ============ HERO ============ -->
 <section class="relative isolate overflow-hidden" aria-labelledby="h-hero">
   <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=75"
-       onerror="this.onerror=null;this.src='../assets/portfolio/ponto-do-chopp/foto-espaco-01.jpg'"
+       onerror="this.onerror=null;this.src='../assets/portfolio/ponto-do-chopp/foto-espaco-01.webp'"
        alt="" class="absolute inset-0 -z-20 h-full w-full object-cover" fetchpriority="high">
   <div class="veu absolute inset-0 -z-10" aria-hidden="true"></div>
 
@@ -80,7 +74,7 @@ tailwind.config={theme:{extend:{
       <!-- Cada card: troque foto, nome, descrição e preço. data-prato/data-preco montam a mensagem do WhatsApp. -->
       <article class="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-grafite2" data-prato="Smash Duplo da Casa" data-preco="R$ 34,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/emporio-cervejeiro/foto-01.jpg'" alt="Hambúrguer duplo com queijo derretido" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/emporio-cervejeiro/foto-01.webp'" alt="Hambúrguer duplo com queijo derretido" loading="lazy">
           <span class="absolute left-3 top-3 rounded-full bg-verm px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">Mais pedido</span>
         </div>
         <div class="flex flex-1 flex-col p-5">
@@ -95,7 +89,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-grafite2" data-prato="Chopp Pilsen 500 ml" data-preco="R$ 14,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/ponto-do-chopp/foto-divulgacao-01.jpg'" alt="Copos de chopp gelado com colarinho" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/ponto-do-chopp/foto-divulgacao-01.webp'" alt="Copos de chopp gelado com colarinho" loading="lazy">
           <span class="absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ouro backdrop-blur">-2 °C na torneira</span>
         </div>
         <div class="flex flex-1 flex-col p-5">
@@ -110,7 +104,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-grafite2" data-prato="Fritas Cheddar & Bacon" data-preco="R$ 29,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/emporio-cervejeiro/foto-02.jpg'" alt="Porção de batata frita crocante" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/emporio-cervejeiro/foto-02.webp'" alt="Porção de batata frita crocante" loading="lazy">
         </div>
         <div class="flex flex-1 flex-col p-5">
           <h3 class="font-display text-2xl">Fritas Cheddar &amp; Bacon</h3>
@@ -124,7 +118,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-grafite2" data-prato="Bacon Monster" data-preco="R$ 39,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/emporio-cervejeiro/foto-03.jpg'" alt="Hambúrguer alto com bacon e queijo" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/emporio-cervejeiro/foto-03.webp'" alt="Hambúrguer alto com bacon e queijo" loading="lazy">
         </div>
         <div class="flex flex-1 flex-col p-5">
           <h3 class="font-display text-2xl">Bacon Monster</h3>
@@ -138,7 +132,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-grafite2" data-prato="Asinhas Barbecue" data-preco="R$ 36,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/emporio-cervejeiro/foto-04.jpg'" alt="Asinhas de frango com molho barbecue" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/emporio-cervejeiro/foto-04.webp'" alt="Asinhas de frango com molho barbecue" loading="lazy">
         </div>
         <div class="flex flex-1 flex-col p-5">
           <h3 class="font-display text-2xl">Asinhas Barbecue</h3>
@@ -152,7 +146,7 @@ tailwind.config={theme:{extend:{
 
       <article class="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-grafite2" data-prato="Gin Tônica da Casa" data-preco="R$ 24,90">
         <div class="foto aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/ponto-do-chopp/foto-divulgacao-02.jpg'" alt="Drinks coloridos no balcão do bar" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=70" onerror="this.onerror=null;this.src='../assets/portfolio/ponto-do-chopp/foto-divulgacao-02.webp'" alt="Drinks coloridos no balcão do bar" loading="lazy">
         </div>
         <div class="flex flex-1 flex-col p-5">
           <h3 class="font-display text-2xl">Gin Tônica da Casa</h3>
