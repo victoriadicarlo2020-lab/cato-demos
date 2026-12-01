@@ -1,5 +1,5 @@
 /* Cato Mídias · Modelo Restaurante (estilo claro/acolhedor) — styles.css
-   Complementa o Tailwind via CDN: só o que as classes utilitárias não resolvem.
+   Complementa o Tailwind (compilado em tailwind.css): só o que as classes utilitárias não resolvem.
    Mobile-first: tudo foi pensado para 360–430px e só abre em colunas a partir de 640px. */
 :root{--creme:#F6EFE2;--papel:#FFFBF3;--oliva:#5E6B3A;--terra:#B4643C;--tinta:#2B2921;color-scheme:light}
 *{min-width:0}

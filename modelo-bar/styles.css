@@ -1,5 +1,5 @@
 /* Cato Mídias · Modelo Bar (estilo noturno/industrial) — styles.css
-   Complementa o Tailwind via CDN: só o que as classes utilitárias não resolvem.
+   Complementa o Tailwind (compilado em tailwind.css): só o que as classes utilitárias não resolvem.
    Mobile-first: tudo foi pensado para 360–430px e só abre em colunas a partir de 640px. */
 :root{--grafite:#16161A;--grafite2:#212126;--ouro:#F2B441;--creme:#F3EDE2;color-scheme:dark}
 *{min-width:0}
