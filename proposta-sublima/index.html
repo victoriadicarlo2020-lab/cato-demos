@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposta Comercial · Sublima Sublime · Cato Mídias</title>
+<meta name="description" content="Proposta da Cato Mídias para o site da Sublima Sublime: loja interativa com estúdio 3D, IA de arte e pedido direto no WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="../assets/cato-logo-preto.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<style>
+  :root{--ambar:#FCA001;--vermelho:#B70223;--preto:#0d0d0d;--preto-2:#161616;--creme:#f5f1e8;--linha:rgba(245,241,232,.14);--suave:rgba(245,241,232,.68);--ease:cubic-bezier(.22,1,.36,1)}
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+  body{background:var(--preto);color:var(--creme);font:400 16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:8px}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+
+  /* topo fixo + progresso */
+  .top{position:fixed;inset:0 0 auto;z-index:50;background:rgba(13,13,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+  .top img{height:26px;width:auto}
+  .top nav{display:none;gap:4px}
+  .top nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:600;color:var(--suave);transition:color .2s,background .2s}
+  .top nav a:hover,.top nav a.on{color:var(--preto);background:var(--ambar)}
+  .top .cta-mini{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--ambar);color:var(--preto);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;border:0}
+  .bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--ambar),var(--vermelho))}
+
+  section{position:relative;padding:96px 0 72px;border-bottom:1px solid var(--linha)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ambar)}
+  .kicker b{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;border:1.5px solid var(--ambar);font-size:12px;letter-spacing:0}
+  h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.025em}
+  h2{font-size:clamp(32px,7vw,56px);margin:18px 0 18px}
+  h2 em,h1 em{font-style:normal;color:var(--ambar)}
+  .lead{font-size:clamp(16px,2.4vw,19px);color:var(--suave);max-width:640px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font-weight:800;font-size:15px;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s,background .2s}
+  .btn:active{transform:scale(.97)}
+  .btn-ambar{background:var(--ambar);color:var(--preto);box-shadow:0 12px 30px -12px rgba(252,160,1,.7)}
+  .btn-ambar:hover{transform:translateY(-2px)}
+  .btn-linha{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1.5px var(--linha)}
+  .btn-linha:hover{box-shadow:inset 0 0 0 1.5px var(--ambar);color:var(--ambar)}
+  .btn-wpp{background:#1FAF55;color:#fff;box-shadow:0 12px 30px -12px rgba(31,175,85,.7)}
+  .btn-wpp:hover{transform:translateY(-2px);background:#179447}
+  .btn svg{width:20px;height:20px;flex:none}
+  .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+  /* 1 · capa */
+  .capa{min-height:100svh;display:flex;align-items:center;padding-top:110px;overflow:hidden}
+  .capa::before{content:"";position:absolute;right:-220px;top:-120px;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(252,160,1,.22),transparent);pointer-events:none}
+  .capa::after{content:"";position:absolute;left:-200px;bottom:-240px;width:560px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(183,2,35,.3),transparent);pointer-events:none}
+  .capa-grid{position:relative;z-index:1;display:grid;gap:48px;align-items:center}
+  .capa-grid > *,.prev-grid > *,.inv-grid > *,.e2 > *{min-width:0}
+  .para{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+  .para strong{color:var(--creme)}
+  .capa h1{font-size:clamp(38px,8.6vw,66px);margin:20px 0 22px}
+  .capa .meta{display:grid;grid-template-columns:repeat(3,auto);gap:10px 26px;margin-top:30px;justify-content:start}
+  .capa .meta div{font-size:12px;color:var(--suave);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .capa .meta b{display:block;color:var(--creme);font-size:17px;letter-spacing:0;text-transform:none;margin-top:4px}
+  .devices{position:relative;padding-bottom:34px}
+  .browser{border-radius:16px;overflow:hidden;background:#1c1c1c;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px var(--linha);transform:perspective(1600px) rotateY(-6deg) rotateX(2deg);transition:transform .8s var(--ease)}
+  .devices:hover .browser{transform:none}
+  .browser .chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#202020;border-bottom:1px solid var(--linha)}
+  .browser .chrome i{width:10px;height:10px;border-radius:50%;background:#444}
+  .browser .chrome i:nth-child(1){background:#ff5f57}.browser .chrome i:nth-child(2){background:#febc2e}.browser .chrome i:nth-child(3){background:#28c840}
+  .browser .chrome span{margin-left:10px;flex:1;min-width:0;padding:5px 12px;border-radius:999px;background:#151515;font-size:11.5px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .phone{position:absolute;right:-6px;bottom:0;width:28%;min-width:96px;border-radius:22px;padding:6px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1px var(--linha)}
+  .phone img{border-radius:17px;aspect-ratio:9/16;object-fit:cover;object-position:top}
+  .scroll-hint{display:inline-flex;align-items:center;gap:8px;margin-top:34px;font-size:13px;color:var(--suave);text-decoration:none}
+  .scroll-hint span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(5px)}}
+
+  /* 2 · contexto */
+  .ctx-grid{display:grid;gap:16px;margin-top:40px}
+  .ctx{padding:24px;border-radius:18px;border:1px solid var(--linha);background:var(--preto-2)}
+  .ctx h3{font-size:19px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+  .ctx p{color:var(--suave);font-size:15px}
+  .ctx .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+  .ctx.hoje .tag{background:rgba(183,2,35,.18);color:#ff6b82}
+  .ctx.oport .tag{background:rgba(252,160,1,.16);color:var(--ambar)}
+  .ctx ul{margin-top:12px;padding:0;list-style:none;display:grid;gap:8px}
+  .ctx li{position:relative;padding-left:22px;color:var(--suave);font-size:15px}
+  .ctx li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:currentColor;opacity:.6}
+  .ctx.oport li::before{background:var(--ambar);opacity:1}
+  .quote{margin-top:28px;padding:24px 26px;border-left:4px solid var(--ambar);background:linear-gradient(90deg,rgba(252,160,1,.08),transparent);border-radius:0 16px 16px 0;font-size:clamp(18px,3vw,23px);font-weight:700;line-height:1.35}
+
+  /* 3 · prévia */
+  .prev-grid{display:grid;gap:24px;margin-top:40px;align-items:start}
+  .pilares{display:grid;gap:10px}
+  .pilar{display:grid;grid-template-columns:auto 1fr;gap:14px;text-align:left;padding:18px;border-radius:18px;border:1px solid var(--linha);background:var(--preto-2);transition:border-color .25s,background .25s,transform .25s var(--ease)}
+  .pilar:hover{transform:translateX(4px)}
+  .pilar[aria-selected=true]{border-color:var(--ambar);background:linear-gradient(135deg,rgba(252,160,1,.12),rgba(252,160,1,.02))}
+  .pilar .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:15px;background:rgba(245,241,232,.08);color:var(--creme);transition:background .25s,color .25s}
+  .pilar[aria-selected=true] .n{background:var(--ambar);color:var(--preto)}
+  .pilar h3{font-size:17px;display:block}
+  .pilar > span:last-child{display:block}
+  .pilar p{font-size:14px;color:var(--suave);margin-top:4px}
+  .pilar .mais{display:none;margin-top:10px;padding:0;list-style:none;gap:6px}
+  .pilar[aria-selected=true] .mais{display:grid}
+  .pilar .mais li{font-size:13.5px;color:var(--creme);display:flex;gap:8px}
+  .pilar .mais li::before{content:"✓";color:var(--ambar);font-weight:800}
+  .shot{position:sticky;top:84px}
+  .shot .browser{transform:none}
+  .shot .browser img{transition:opacity .35s}
+  .shot .browser img.fade{opacity:.15}
+  .shot-cap{margin-top:14px;font-size:13px;color:var(--suave);text-align:center}
+
+  /* 4 · diferencial */
+  .dif-grid{display:grid;gap:14px;margin-top:40px}
+  .dif{padding:26px 22px;border-radius:18px;background:var(--preto-2);border:1px solid var(--linha)}
+  .dif .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--vermelho);margin-bottom:16px}
+  .dif .ico svg{width:22px;height:22px;color:#fff}
+  .dif h3{font-size:19px;margin-bottom:8px}
+  .dif p{color:var(--suave);font-size:15px}
+  .cmp{margin-top:34px;border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+  .cmp-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linha)}
+  .cmp-row:first-child{border-top:0}
+  .cmp-row > div{padding:14px 16px;font-size:14px}
+  .cmp-row > div:first-child{color:var(--suave);border-right:1px solid var(--linha)}
+  .cmp-row > div:last-child{font-weight:600}
+  .cmp-head > div{font-size:11.5px!important;font-weight:800!important;letter-spacing:.12em;text-transform:uppercase;background:#141414}
+  .cmp-head > div:last-child{color:var(--ambar)}
+
+  /* 5 · investimento */
+  .inv-grid{display:grid;gap:20px;margin-top:40px;align-items:start}
+  .preco{padding:30px 24px;border-radius:24px;background:linear-gradient(160deg,#1d1d1d,#121212);border:1px solid rgba(252,160,1,.45);box-shadow:0 30px 70px -40px rgba(252,160,1,.5)}
+  .preco .lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+  .preco .valor{font-size:clamp(46px,10vw,68px);font-weight:900;letter-spacing:-.04em;line-height:1;margin:12px 0 6px;color:var(--ambar)}
+  .preco .valor small{font-size:.32em;font-weight:700;letter-spacing:0;color:var(--creme);margin-left:6px}
+  .prazo{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:8px 14px;border-radius:999px;background:rgba(183,2,35,.2);color:#ffd5dc;font-weight:700;font-size:14px}
+  .pay{margin-top:24px;display:grid;gap:10px}
+  .pay-opt{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border-radius:16px;border:1.5px solid var(--linha);background:transparent;transition:border-color .2s,background .2s}
+  .pay-opt[aria-checked=true]{border-color:var(--ambar);background:rgba(252,160,1,.08)}
+  .pay-opt .radio{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--suave);margin-top:2px;display:grid;place-items:center}
+  .pay-opt[aria-checked=true] .radio{border-color:var(--ambar)}
+  .pay-opt[aria-checked=true] .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ambar)}
+  .pay-opt b{display:block;font-size:16px}
+  .pay-opt span{font-size:14px;color:var(--suave)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .split{display:grid!important;color:inherit!important}
+  .split > span{padding:12px;border-radius:12px;background:rgba(245,241,232,.05);font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .split > span b{display:block;white-space:nowrap;font-size:clamp(15px,4vw,18px);color:var(--creme);letter-spacing:0;text-transform:none;margin-top:4px}
+  .inclui{padding:26px 22px;border-radius:24px;border:1px solid var(--linha);background:var(--preto-2)}
+  .inclui h3{font-size:19px;margin-bottom:16px}
+  .inclui ul{list-style:none;padding:0;display:grid;gap:12px}
+  .inclui li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15px;color:var(--suave)}
+  .inclui li b{color:var(--creme)}
+  .inclui li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--ambar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4L18 8' fill='none' stroke='%230d0d0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
+
+  /* 6 · etapa 2 */
+  .e2{display:grid;gap:20px;margin-top:40px;align-items:start}
+  .plano{padding:28px 24px;border-radius:24px;border:1px dashed rgba(245,241,232,.3);background:var(--preto-2)}
+  .plano .opc{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(245,241,232,.08);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+  .plano .valor{font-size:clamp(40px,8vw,54px);font-weight:900;letter-spacing:-.03em;margin:14px 0 4px}
+  .plano .valor small{font-size:.36em;font-weight:700;color:var(--suave)}
+  .plano .sf{font-weight:700;color:#7ee2a8;font-size:14px}
+  .plano ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
+  .plano li{display:flex;gap:10px;font-size:15px;color:var(--suave)}
+  .plano li::before{content:"+";color:var(--ambar);font-weight:900}
+  .toggle{display:flex;align-items:center;gap:14px;width:100%;margin-top:22px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--linha);background:transparent;text-align:left;transition:border-color .2s,background .2s}
+  .toggle[aria-checked=true]{border-color:var(--ambar);background:rgba(252,160,1,.08)}
+  .toggle .sw{width:46px;height:26px;flex:none;border-radius:999px;background:rgba(245,241,232,.2);position:relative;transition:background .2s}
+  .toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+  .toggle[aria-checked=true] .sw{background:var(--ambar)}
+  .toggle[aria-checked=true] .sw::after{transform:translateX(20px)}
+  .toggle b{display:block;font-size:15px}
+  .toggle span{font-size:13px;color:var(--suave)}
+  .resumo{padding:28px 24px;border-radius:24px;background:var(--ambar);color:var(--preto)}
+  .resumo h3{font-size:24px;letter-spacing:-.02em}
+  .resumo .linha{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(13,13,13,.18);font-size:15px;font-weight:600}
+  .resumo .linha span:last-child{text-align:right;font-weight:800}
+  .resumo .btn{width:100%;margin-top:18px}
+  .resumo .btn-escuro{background:var(--preto);color:var(--creme)}
+  .resumo .btn-escuro:hover{transform:translateY(-2px)}
+  .resumo .btn-claro{background:transparent;color:var(--preto);box-shadow:inset 0 0 0 1.5px rgba(13,13,13,.35);margin-top:10px}
+  .resumo small{display:block;margin-top:14px;font-size:12.5px;font-weight:600;opacity:.75;text-align:center}
+
+  footer{padding:40px 0 60px;font-size:13px;color:rgba(245,241,232,.5)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  footer img{height:22px;width:auto;opacity:.8}
+  footer a{color:var(--ambar);text-decoration:none;font-weight:600}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (min-width:700px){
+    .ctx-grid{grid-template-columns:1fr 1fr}
+    .dif-grid{grid-template-columns:repeat(3,1fr)}
+    .cmp-row > div{padding:16px 22px;font-size:15px}
+  }
+  @media (min-width:960px){
+    .wrap{padding:0 28px}
+    section{padding:128px 0 96px}
+    .top nav{display:flex}
+    .capa-grid{grid-template-columns:1.05fr .95fr}
+    .prev-grid{grid-template-columns:.92fr 1.08fr;gap:40px}
+    .inv-grid{grid-template-columns:1fr 1fr;gap:28px}
+    .e2{grid-template-columns:1.1fr .9fr;gap:28px}
+  }
+  @media (max-width:959px){ .shot{position:relative;top:0;order:-1} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} .rv{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wpp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7z"/><path d="M3 7l9 4.5L21 7M12 11.5v10"/></g></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9.2C1.6 7.4 4 4 7.4 4c2 0 3.6 1.2 4.6 2.8C13 5.2 14.6 4 16.6 4 20 4 22.4 7.4 21 10.8 19 15.6 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#capa" aria-label="Início da proposta"><img src="../assets/cato-logo-branco.svg" alt="Cato Mídias" width="995" height="440"></a>
+    <nav aria-label="Seções da proposta">
+      <a href="#contexto">Contexto</a><a href="#previa">Prévia</a><a href="#diferencial">Diferencial</a><a href="#investimento">Investimento</a><a href="#etapa2">Etapa 2</a>
+    </nav>
+    <a class="cta-mini" href="#aprovar">Aprovar ↓</a>
+  </div>
+  <span class="bar" id="bar"></span>
+</header>
+
+<main>
+<!-- 1 · CAPA -->
+<section class="capa" id="capa">
+  <div class="wrap capa-grid">
+    <div class="rv">
+      <p class="para">Proposta comercial · <strong>Cato Mídias</strong> para <strong>Sublima Sublime</strong></p>
+      <h1>A loja onde a ideia do cliente <em>ganha vida</em> antes do pedido.</h1>
+      <p class="lead">Um site que vende sozinho: o cliente cria a camiseta ou a caneca, vê tudo em 3D, entende o preço na hora e chega no WhatsApp com o pedido pronto. A gente já montou a prévia pra você ver funcionando.</p>
+      <div class="row">
+        <a class="btn btn-ambar" href="https://sublimasublime.realliving.website" target="_blank" rel="noopener noreferrer">Acessar Prévia ao Vivo <svg><use href="#ext"/></svg></a>
+        <a class="btn btn-linha" href="#contexto">Ler a proposta</a>
+      </div>
+      <div class="meta">
+        <div>Projeto<b>Site + loja interativa</b></div>
+        <div>Prazo<b>Até 7 dias</b></div>
+        <div>Investimento<b>R$ 4.000</b></div>
+      </div>
+    </div>
+    <div class="devices rv">
+      <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>sublimasublime.realliving.website</span></div><img src="img/hero.webp" alt="Página inicial do site da Sublima Sublime" width="1600" height="1000"></div>
+      <div class="phone"><img src="img/mobile.webp" alt="Site da Sublima Sublime no celular" width="600" height="1021" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · CONTEXTO E OPORTUNIDADE -->
+<section id="contexto">
+  <div class="wrap">
+    <span class="kicker rv"><b>02</b>Contexto e oportunidade</span>
+    <h2 class="rv">Personalizado se vende <em>pelo olho</em>.</h2>
+    <p class="lead rv">A Sublima Sublime tem produto bonito, coleções com história e um público que quer algo único. O que falta é um lugar onde o cliente consiga enxergar a ideia dele pronta, sem depender de uma conversa longa pra entender como vai ficar.</p>
+    <div class="ctx-grid">
+      <div class="ctx hoje rv">
+        <h3><span class="tag">Hoje</span>O pedido começa no escuro</h3>
+        <ul>
+          <li>O cliente manda a arte e não sabe como fica na camiseta ou na caneca.</li>
+          <li>Logo com fundo branco, imagem pequena e arquivo errado viram vai e volta no WhatsApp.</li>
+          <li>Preço, quantidade e desconto são explicados um a um, a cada conversa.</li>
+          <li>As coleções aparecem só no feed, sem um lugar que conte a história delas.</li>
+        </ul>
+      </div>
+      <div class="ctx oport rv">
+        <h3><span class="tag">Oportunidade</span>O cliente cria e decide sozinho</h3>
+        <ul>
+          <li>Ele monta a peça, gira, testa cores e vê a própria arte aplicada.</li>
+          <li>O site limpa o fundo da arte e deixa o logo nítido antes de chegar na produção.</li>
+          <li>O valor com desconto aparece na hora, de 1 a 50+ unidades.</li>
+          <li>A conversa no WhatsApp já começa com o pedido completo.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="quote rv">Quem vê a peça pronta compra com mais segurança. A gente transforma essa sensação no centro do site.</p>
+  </div>
+</section>
+
+<!-- 3 · PRÉVIA EXCLUSIVA -->
+<section id="previa">
+  <div class="wrap">
+    <span class="kicker rv"><b>03</b>Prévia exclusiva</span>
+    <h2 class="rv">O site já está <em>no ar</em> pra você testar.</h2>
+    <p class="lead rv">Não é rascunho nem layout parado: é a loja funcionando. Toque em cada pilar para ver o que ele faz.</p>
+    <div class="prev-grid">
+      <div class="pilares rv" role="tablist" aria-label="Pilares do site">
+        <button class="pilar" role="tab" aria-selected="true" data-shot="estudio" data-cap="Estúdio: camiseta preta com o logo do cliente aplicado, sem fundo">
+          <span class="n">01</span><span><h3>Estúdio 3D em 360°</h3><p>Camiseta e caneca que giram, mudam de cor e recebem a arte do cliente na hora.</p>
+          <ul class="mais"><li>3 modelos de camiseta e 3 cores</li><li>Caneca com barra de cor contínua</li><li>Gira arrastando ou segurando o 360°</li></ul></span>
+        </button>
+        <button class="pilar" role="tab" aria-selected="false" data-shot="estudio" data-cap="IA Sublima: o logo em JPG com fundo branco já aparece vazado e vetorizado">
+          <span class="n">02</span><span><h3>IA de arte no navegador</h3><p>Remove o fundo do logo, vetoriza em alta definição e adapta a cor para tecido escuro.</p>
+          <ul class="mais"><li>Sem API paga e sem enviar o arquivo pra servidor</li><li>Logo nítido mesmo ampliado</li><li>Um clique para deixar a arte branca</li></ul></span>
+        </button>
+        <button class="pilar" role="tab" aria-selected="false" data-shot="canecas" data-cap="Galeria da Caneca Cerâmica 325 ml com 5 estampas em alta definição">
+          <span class="n">03</span><span><h3>Vitrine e coleções</h3><p>Produtos com galeria, coleções com vídeo e storytelling, tudo em alta definição.</p>
+          <ul class="mais"><li>Galeria de 4 ângulos nas camisetas</li><li>5 estampas por caneca</li><li>Florescer, Viva Cannabis e Sua Ideia Vira Estampa</li></ul></span>
+        </button>
+        <button class="pilar" role="tab" aria-selected="false" data-shot="mobile" data-cap="No celular, o pedido segue pronto para o WhatsApp">
+          <span class="n">04</span><span><h3>Pedido pronto no WhatsApp</h3><p>Produto, cor, lado, arquivo, quantidade e valor total montados automaticamente.</p>
+          <ul class="mais"><li>Desconto progressivo de 5% a 20%</li><li>Sem formulário e sem cadastro</li><li>Pensado primeiro para o celular</li></ul></span>
+        </button>
+      </div>
+      <div class="shot rv">
+        <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>sublimasublime.realliving.website</span></div><img id="shotImg" src="img/estudio.webp" alt="Prévia do site da Sublima Sublime" width="1600" height="1000" loading="lazy"></div>
+        <p class="shot-cap" id="shotCap">Estúdio: camiseta preta com o logo do cliente aplicado, sem fundo</p>
+        <div class="row" style="justify-content:center;margin-top:18px">
+          <a class="btn btn-ambar" href="https://sublimasublime.realliving.website" target="_blank" rel="noopener noreferrer">Acessar Prévia ao Vivo <svg><use href="#ext"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · DIFERENCIAL ESTRATÉGICO -->
+<section id="diferencial">
+  <div class="wrap">
+    <span class="kicker rv"><b>04</b>Diferencial estratégico</span>
+    <h2 class="rv">Não é mais uma loja. <em>É um estúdio.</em></h2>
+    <p class="lead rv">Loja de produto pronto mostra foto. A Sublima vende ideia, e ideia precisa ser vista antes de ser comprada. Por isso o site é construído em volta da criação, não do catálogo.</p>
+    <div class="dif-grid">
+      <div class="dif rv"><span class="ico"><svg><use href="#cube"/></svg></span><h3>Menos dúvida, mais pedido</h3><p>O cliente chega no WhatsApp já sabendo o que quer, quanto custa e como fica. A conversa vira fechamento.</p></div>
+      <div class="dif rv"><span class="ico"><svg><use href="#bolt"/></svg></span><h3>Leve, rápido e seu</h3><p>Sem plataforma de loja cobrando por venda e sem app pra instalar. Abre rápido no celular e fica no domínio da marca.</p></div>
+      <div class="dif rv"><span class="ico"><svg><use href="#heart"/></svg></span><h3>Marca com alma</h3><p>As coleções ganham vídeo e história, e o lema “Sua ideia ganha vida” aparece do topo ao rodapé.</p></div>
+    </div>
+    <div class="cmp rv" role="table" aria-label="Comparativo">
+      <div class="cmp-row cmp-head" role="row"><div role="columnheader">Loja comum</div><div role="columnheader">Site da Sublima pela Cato</div></div>
+      <div class="cmp-row" role="row"><div role="cell">Foto do produto pronto</div><div role="cell">O cliente vê a própria arte em 3D</div></div>
+      <div class="cmp-row" role="row"><div role="cell">Arte com fundo e pixelada</div><div role="cell">Fundo removido e logo vetorizado</div></div>
+      <div class="cmp-row" role="row"><div role="cell">Preço explicado na conversa</div><div role="cell">Valor com desconto calculado na hora</div></div>
+      <div class="cmp-row" role="row"><div role="cell">Formulário e cadastro</div><div role="cell">Pedido completo direto no WhatsApp</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · INVESTIMENTO · ETAPA 1 -->
+<section id="investimento">
+  <div class="wrap">
+    <span class="kicker rv"><b>05</b>Investimento · Etapa 1</span>
+    <h2 class="rv">Site completo, <em>pagamento único</em>.</h2>
+    <p class="lead rv">Tudo o que está na prévia, ajustado com vocês e publicado no domínio da Sublima.</p>
+    <div class="inv-grid">
+      <div class="preco rv">
+        <span class="lbl">Etapa 1 · pagamento único</span>
+        <div class="valor">R$ 4.000<small>,00</small></div>
+        <span class="prazo">⏱ Projeto completo entregue em até 7 dias</span>
+        <div class="pay" role="radiogroup" aria-label="Forma de pagamento">
+          <button class="pay-opt" role="radio" aria-checked="true" data-pay="avista"><span class="radio"></span><span><b>À vista</b><span>50% de entrada e 50% na entrega</span>
+            <span class="split"><span>Entrada<b>R$ 2.000,00</b></span><span>Na entrega<b>R$ 2.000,00</b></span></span></span></button>
+          <button class="pay-opt" role="radio" aria-checked="false" data-pay="cartao"><span class="radio"></span><span><b>Cartão de crédito</b><span>Em até 6x no cartão</span></span></button>
+        </div>
+      </div>
+      <div class="inclui rv">
+        <h3>O que está incluso</h3>
+        <ul>
+          <li><span><b>Site completo e responsivo</b>, pensado primeiro para o celular</span></li>
+          <li><span><b>Estúdio 3D</b> com camiseta, caneca, cores, modelos e giro em 360°</span></li>
+          <li><span><b>IA de arte</b>: remoção de fundo, vetorização e adaptação para tecido escuro</span></li>
+          <li><span><b>Vitrine com galerias</b> e as coleções com vídeo e storytelling</span></li>
+          <li><span><b>Pedido automático no WhatsApp</b> com desconto progressivo</span></li>
+          <li><span><b>Ajustes de textos, preços e fotos</b> com a equipe antes de publicar</span></li>
+          <li><span><b>Publicação no domínio</b> da Sublima Sublime</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · PLANO OPCIONAL · ETAPA 2 -->
+<section id="etapa2">
+  <div class="wrap">
+    <span class="kicker rv"><b>06</b>Plano opcional · Etapa 2</span>
+    <h2 class="rv">Site sempre vivo, <em>sem dor de cabeça</em>.</h2>
+    <p class="lead rv">Depois da entrega, a gente pode cuidar do site com vocês todo mês. É opcional e sem fidelidade: fica enquanto fizer sentido.</p>
+    <div class="e2" id="aprovar">
+      <div class="plano rv">
+        <span class="opc">Opcional</span>
+        <div class="valor">R$ 500<small>/mês</small></div>
+        <span class="sf">Sem fidelidade · cancela quando quiser</span>
+        <ul>
+          <li>Atualização de preços, produtos e estampas</li>
+          <li>Novas coleções e campanhas de datas especiais</li>
+          <li>Pequenos ajustes e melhorias no site</li>
+          <li>Acompanhamento do site no ar</li>
+          <li>Suporte direto com a Cato pelo WhatsApp</li>
+        </ul>
+        <button class="toggle" id="manut" role="switch" aria-checked="false"><span class="sw"></span><span><b>Quero incluir a manutenção mensal</b><span>Entra no resumo e na mensagem de aprovação</span></span></button>
+      </div>
+      <div class="resumo rv">
+        <h3>Resumo da sua escolha</h3>
+        <div class="linha"><span>Etapa 1 · site completo</span><span>R$ 4.000,00</span></div>
+        <div class="linha"><span>Pagamento</span><span id="rPay">À vista (50% + 50%)</span></div>
+        <div class="linha"><span>Prazo de entrega</span><span>Até 7 dias</span></div>
+        <div class="linha"><span>Manutenção mensal</span><span id="rManut">Não incluída</span></div>
+        <a class="btn btn-escuro" id="aprovarBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg><use href="#wpp"/></svg>Aprovar proposta</a>
+        <a class="btn btn-claro" id="falarBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg><use href="#wpp"/></svg>Falar com a Cato Mídias</a>
+        <small>A mensagem já vai pronta no WhatsApp. É só enviar.</small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/cato-logo-branco.svg" alt="Cato Mídias" width="995" height="440">
+    <span>Cato Mídias · foto, vídeo e design · Ribeirão Preto</span>
+    <a href="../">Ver outras demos ↗</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Número de WhatsApp da Cato Mídias (DDI + DDD + número, só dígitos) */
+  var CATO_WHATSAPP = '5516981367602';
+
+  var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var state = { pay:'avista', manut:false };
+  var PAY = { avista:'À vista (50% + 50%)', cartao:'Cartão em até 6x' };
+
+  function wa(msg){ return 'https://wa.me/' + CATO_WHATSAPP + '?text=' + encodeURIComponent(msg); }
+  function update(){
+    $('#rPay').textContent = PAY[state.pay];
+    $('#rManut').textContent = state.manut ? 'R$ 500,00/mês' : 'Não incluída';
+    var msg = [
+      'Olá, Cato Mídias! 👋',
+      'Aprovo a proposta do site da *Sublima Sublime*. ✅','',
+      '• Etapa 1 · site completo: R$ 4.000,00',
+      '• Pagamento: ' + (state.pay==='avista' ? 'à vista, 50% de entrada e 50% na entrega' : 'cartão de crédito, em até 6x'),
+      '• Manutenção mensal: ' + (state.manut ? 'sim, R$ 500,00/mês (sem fidelidade)' : 'não, por enquanto'),
+      '• Prazo: até 7 dias','',
+      'Podemos combinar os próximos passos?'
+    ].join('\n');
+    $('#aprovarBtn').href = wa(msg);
+    $('#falarBtn').href = wa('Olá, Cato Mídias! 👋 Vi a proposta do site da Sublima Sublime e queria conversar sobre alguns pontos.');
+  }
+  $$('.pay-opt').forEach(function(b){ b.addEventListener('click', function(){
+    state.pay = b.dataset.pay; $$('.pay-opt').forEach(function(x){ x.setAttribute('aria-checked', x===b); }); update(); }); });
+  $('#manut').addEventListener('click', function(){ state.manut = !state.manut; this.setAttribute('aria-checked', state.manut); update(); });
+  update();
+
+  /* pilares da prévia */
+  var img = $('#shotImg'), cap = $('#shotCap');
+  $$('.pilar').forEach(function(p){ p.addEventListener('click', function(){
+    $$('.pilar').forEach(function(x){ x.setAttribute('aria-selected', x===p); });
+    var src = 'img/' + p.dataset.shot + '.webp';
+    cap.textContent = p.dataset.cap;
+    if(img.getAttribute('src') === src) return;
+    img.classList.add('fade'); setTimeout(function(){ img.src = src; img.alt = p.dataset.cap; }, 180);
+  }); });
+  img.addEventListener('load', function(){ img.classList.remove('fade'); });
+  img.style.objectFit = 'cover';
+
+  /* progresso e seção ativa */
+  var bar = $('#bar'), links = $$('.top nav a'), secs = links.map(function(a){ return $(a.getAttribute('href')); });
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h>0 ? scrollY/h*100 : 0) + '%';
+    var cur = -1; secs.forEach(function(s,i){ if(s.getBoundingClientRect().top < innerHeight*.4) cur = i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+  }
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+  /* surgir ao rolar */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -8% 0px' });
+    $$('.rv').forEach(function(el){ io.observe(el); });
+  } else $$('.rv').forEach(function(el){ el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
